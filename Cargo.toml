@@ -1,0 +1,56 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/galaxy-core",
+    "crates/galaxy-generator",
+    "crates/galaxy-audio",
+    "crates/galaxy-spotify",
+    "crates/galaxy-persistence",
+    "crates/galaxy-render",
+    "crates/galaxy-app",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+authors = ["Music Galaxy"]
+license = "MIT"
+repository = "https://github.com/evictedclient/music-galaxy"
+
+[workspace.dependencies]
+galaxy-core = { path = "crates/galaxy-core" }
+galaxy-generator = { path = "crates/galaxy-generator" }
+galaxy-audio = { path = "crates/galaxy-audio" }
+galaxy-spotify = { path = "crates/galaxy-spotify" }
+galaxy-persistence = { path = "crates/galaxy-persistence" }
+galaxy-render = { path = "crates/galaxy-render" }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+glam = "0.30"
+bytemuck = { version = "1", features = ["derive"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+rand = "0.8"
+sha2 = "0.10"
+base64 = "0.22"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+tungstenite = "0.24"
+rustfft = "6"
+cpal = "0.15"
+wgpu = "24.0"
+egui = "0.31.1"
+eframe = { version = "0.31.1", default-features = false, features = ["wgpu", "default_fonts"] }
+pollster = "0.4"
+image = { version = "0.25", default-features = false, features = ["png"] }
+webbrowser = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+panic = "abort"
+strip = true
+
+[profile.dev.package."*"]
+opt-level = 2

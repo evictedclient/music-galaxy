@@ -1,0 +1,10 @@
+[package]
+name = "galaxy-audio"
+description = "Real-time spectral analysis, beat detection and a built-in generative soundscape"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+cpal.workspace = true
+rustfft.workspace = true

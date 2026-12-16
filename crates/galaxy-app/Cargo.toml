@@ -1,0 +1,28 @@
+[package]
+name = "galaxy-app"
+description = "Music Galaxy desktop application"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "music-galaxy"
+path = "src/main.rs"
+
+[dependencies]
+galaxy-core.workspace = true
+galaxy-generator.workspace = true
+galaxy-audio.workspace = true
+galaxy-spotify.workspace = true
+galaxy-persistence.workspace = true
+galaxy-render.workspace = true
+eframe.workspace = true
+egui.workspace = true
+wgpu.workspace = true
+glam.workspace = true
+chrono.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+reqwest.workspace = true
+image.workspace = true
+pollster.workspace = true

@@ -1,0 +1,38 @@
+# Build output
+/target/
+**/target/
+dist/
+build/
+*.pdb
+*.ilk
+*.exp
+*.lib
+
+# Local IDE and OS noise
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets and local session state: never commit these
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+cookies.json
+cookie.txt
+client_secret*.json
+token.json
+token.pickle
+tokens.json
+session.json
+secrets/
+
+# Local scratch
+.worktrees/
+screenshots/local/
+tmp/
+*.log

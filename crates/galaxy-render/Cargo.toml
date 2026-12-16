@@ -1,0 +1,15 @@
+[package]
+name = "galaxy-render"
+description = "GPU-accelerated wgpu universe renderer with instancing, LOD, bloom and cinematic post"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+galaxy-core.workspace = true
+galaxy-generator.workspace = true
+wgpu.workspace = true
+bytemuck.workspace = true
+glam.workspace = true
+pollster.workspace = true
+image.workspace = true

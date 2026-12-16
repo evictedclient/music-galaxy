@@ -1,0 +1,10 @@
+[package]
+name = "galaxy-generator"
+description = "Procedural universe generation: star fields, galaxy dust, nebulae, surfaces, rings"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+galaxy-core.workspace = true
+glam.workspace = true
