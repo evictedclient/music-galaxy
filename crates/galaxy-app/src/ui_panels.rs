@@ -65,7 +65,7 @@ fn choice_chip(ui: &mut Ui, t: &Theme, label: &str, selected: bool) -> egui::Res
         ui.painter().rect_stroke(
             rect,
             CornerRadius::same(99),
-            Stroke::new(1.0, t.line_soft),
+            Stroke::new(1.0_f32, t.line_soft),
             StrokeKind::Inside,
         );
     }
@@ -83,7 +83,7 @@ fn stat_pair(ui: &mut Ui, t: &Theme, a: (&str, &str), b: (&str, &str)) {
         for (value, label) in [a, b] {
             Frame::new()
                 .fill(t.alpha(t.bg_raised, 120))
-                .stroke(Stroke::new(1.0, t.line_soft))
+                .stroke(Stroke::new(1.0_f32, t.line_soft))
                 .corner_radius(CornerRadius::same(12))
                 .inner_margin(Margin::symmetric(10, 8))
                 .show(ui, |ui| {
@@ -253,7 +253,7 @@ impl MusicGalaxyApp {
                 ui.set_width(width);
                 let outer = Frame::new()
                     .fill(t.panel_soft)
-                    .stroke(Stroke::new(1.0, t.line_soft))
+                    .stroke(Stroke::new(1.0_f32, t.line_soft))
                     .corner_radius(CornerRadius::same(20))
                     .inner_margin(Margin::symmetric(14, 12))
                     .show(ui, |ui| {
@@ -309,7 +309,7 @@ impl MusicGalaxyApp {
                 let col = Color32::from_rgb(c.color[0], c.color[1], c.color[2]);
                 Frame::new()
                     .fill(t.alpha(t.bg_raised, 140))
-                    .stroke(Stroke::new(1.0, t.alpha(col, 150)))
+                    .stroke(Stroke::new(1.0_f32, t.alpha(col, 150)))
                     .corner_radius(CornerRadius::same(14))
                     .inner_margin(Margin::same(12))
                     .show(ui, |ui| {
@@ -466,7 +466,7 @@ impl MusicGalaxyApp {
                 ui.painter().rect_stroke(
                     rect,
                     CornerRadius::same(6),
-                    Stroke::new(1.0, t.line_soft),
+                    Stroke::new(1.0_f32, t.line_soft),
                     StrokeKind::Inside,
                 );
                 ui.painter()
@@ -1017,7 +1017,7 @@ impl MusicGalaxyApp {
         let color = rgb3_to_color(genre_color(&item.genre_id));
         Frame::new()
             .fill(t.alpha(t.bg_raised, 110))
-            .stroke(Stroke::new(1.0, t.line_soft))
+            .stroke(Stroke::new(1.0_f32, t.line_soft))
             .corner_radius(CornerRadius::same(12))
             .inner_margin(Margin::symmetric(10, 8))
             .show(ui, |ui| {
@@ -1102,7 +1102,7 @@ impl MusicGalaxyApp {
             painter.rect_stroke(
                 rect,
                 CornerRadius::same(10),
-                Stroke::new(1.0, t.alpha(t.accent, 90)),
+                Stroke::new(1.0_f32, t.alpha(t.accent, 90)),
                 StrokeKind::Inside,
             );
         } else if resp.hovered() {
@@ -1529,7 +1529,7 @@ impl MusicGalaxyApp {
         painter.rect_stroke(
             rect,
             CornerRadius::same(12),
-            Stroke::new(1.0, t.line_soft),
+            Stroke::new(1.0_f32, t.line_soft),
             StrokeKind::Inside,
         );
         let top_pad = 12.0;
@@ -1581,7 +1581,7 @@ impl MusicGalaxyApp {
                 painter.rect_stroke(
                     bar_rect.shrink(1.0),
                     CornerRadius::same(6),
-                    Stroke::new(1.0, t.accent_hi),
+                    Stroke::new(1.0_f32, t.accent_hi),
                     StrokeKind::Inside,
                 );
             } else if resp.hovered() && resp.hover_pos().is_some_and(|p| bar_rect.contains(p)) {
@@ -2065,7 +2065,7 @@ impl MusicGalaxyApp {
                         rect,
                         CornerRadius::same(12),
                         Stroke::new(
-                            if selected { 1.6 } else { 1.0 },
+                            if selected { 1.6 } else { 1.0_f32 },
                             if selected {
                                 Color32::from_rgb(spec.accent[0], spec.accent[1], spec.accent[2])
                             } else if resp.hovered() {
@@ -2174,7 +2174,7 @@ impl MusicGalaxyApp {
                 rect,
                 CornerRadius::same(11),
                 Stroke::new(
-                    1.0,
+                    1.0_f32,
                     if selected {
                         t.alpha(t.accent, 160)
                     } else {
@@ -2186,7 +2186,7 @@ impl MusicGalaxyApp {
             p.circle_stroke(
                 Pos2::new(rect.left() + 18.0, rect.center().y),
                 6.5,
-                Stroke::new(1.5, if selected { t.accent } else { t.muted }),
+                Stroke::new(1.5_f32, if selected { t.accent } else { t.muted }),
             );
             if selected {
                 p.circle_filled(

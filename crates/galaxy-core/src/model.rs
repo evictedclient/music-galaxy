@@ -403,7 +403,7 @@ impl Library {
         if total <= 0.0 {
             return raw;
         }
-        for (_, v) in raw.iter_mut() {
+        for v in raw.values_mut() {
             *v /= total;
         }
         raw

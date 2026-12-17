@@ -126,7 +126,7 @@ music-galaxy [OPTIONS]
 
 ## Build from source
 
-Requirements: Rust 1.87 or newer (stable), Git, Windows 10/11 x64 with DirectX 12 or Vulkan drivers.
+Requirements: Rust 1.88 or newer (stable), Git, Windows 10/11 x64 with DirectX 12 or Vulkan drivers.
 
 ```powershell
 cargo run --release -p galaxy-app          # build and start Music Galaxy

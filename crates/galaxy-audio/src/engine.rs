@@ -256,7 +256,14 @@ impl DemoAudioEngine {
         self.scratch.resize(frames * 2, 0.0);
         self.fallback_synth.fill(&mut self.scratch, 2);
         self.mono_scratch.resize(frames, 0.0);
-        for (i, pair) in self.scratch.chunks_exact(2).take(frames).enumerate() {
+        for (i, pair) in self
+            .scratch
+            .as_chunks::<2>()
+            .0
+            .iter()
+            .take(frames)
+            .enumerate()
+        {
             self.mono_scratch[i] = (pair[0] + pair[1]) * 0.5;
         }
         self.fallback_analyzer

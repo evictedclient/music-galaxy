@@ -85,7 +85,7 @@ impl Theme {
     pub fn card_frame(&self) -> egui::Frame {
         egui::Frame::new()
             .fill(self.alpha(self.bg_raised, 150))
-            .stroke(Stroke::new(1.0, self.line_soft))
+            .stroke(Stroke::new(1.0_f32, self.line_soft))
             .corner_radius(CornerRadius::same(12))
             .inner_margin(Margin::same(12))
     }
@@ -191,46 +191,46 @@ pub fn apply_style(ctx: &egui::Context, t: &Theme) {
     v.override_text_color = Some(t.ink);
     v.panel_fill = Color32::TRANSPARENT;
     v.window_fill = t.panel_strong;
-    v.window_stroke = Stroke::new(1.0, t.line);
+    v.window_stroke = Stroke::new(1.0_f32, t.line);
     v.window_corner_radius = CornerRadius::same(16);
     v.menu_corner_radius = CornerRadius::same(12);
     v.extreme_bg_color = t.field;
     v.faint_bg_color = t.alpha(t.bg_raised, 110);
     v.hyperlink_color = t.accent;
     v.selection.bg_fill = t.alpha(t.accent, 64);
-    v.selection.stroke = Stroke::new(1.0, t.accent);
+    v.selection.stroke = Stroke::new(1.0_f32, t.accent);
     v.warn_fg_color = t.danger;
     v.error_fg_color = t.danger;
 
     let r = CornerRadius::same(10);
     v.widgets.noninteractive.bg_fill = t.alpha(t.bg_raised, 120);
     v.widgets.noninteractive.weak_bg_fill = t.alpha(t.bg_raised, 80);
-    v.widgets.noninteractive.bg_stroke = Stroke::new(1.0, t.line_soft);
-    v.widgets.noninteractive.fg_stroke = Stroke::new(1.0, t.ink_soft);
+    v.widgets.noninteractive.bg_stroke = Stroke::new(1.0_f32, t.line_soft);
+    v.widgets.noninteractive.fg_stroke = Stroke::new(1.0_f32, t.ink_soft);
     v.widgets.noninteractive.corner_radius = r;
 
     v.widgets.inactive.bg_fill = t.alpha(t.bg_raised, 190);
     v.widgets.inactive.weak_bg_fill = t.alpha(t.bg_raised, 120);
-    v.widgets.inactive.bg_stroke = Stroke::new(1.0, t.line_soft);
-    v.widgets.inactive.fg_stroke = Stroke::new(1.0, t.ink_soft);
+    v.widgets.inactive.bg_stroke = Stroke::new(1.0_f32, t.line_soft);
+    v.widgets.inactive.fg_stroke = Stroke::new(1.0_f32, t.ink_soft);
     v.widgets.inactive.corner_radius = r;
 
     v.widgets.hovered.bg_fill = t.alpha(t.bg_raised, 255);
     v.widgets.hovered.weak_bg_fill = t.alpha(t.line, 190);
-    v.widgets.hovered.bg_stroke = Stroke::new(1.0, t.accent);
-    v.widgets.hovered.fg_stroke = Stroke::new(1.5, t.ink);
+    v.widgets.hovered.bg_stroke = Stroke::new(1.0_f32, t.accent);
+    v.widgets.hovered.fg_stroke = Stroke::new(1.5_f32, t.ink);
     v.widgets.hovered.corner_radius = r;
 
     v.widgets.active.bg_fill = t.alpha(t.accent, 44);
     v.widgets.active.weak_bg_fill = t.alpha(t.accent, 36);
-    v.widgets.active.bg_stroke = Stroke::new(1.0, t.accent);
-    v.widgets.active.fg_stroke = Stroke::new(1.5, t.ink);
+    v.widgets.active.bg_stroke = Stroke::new(1.0_f32, t.accent);
+    v.widgets.active.fg_stroke = Stroke::new(1.5_f32, t.ink);
     v.widgets.active.corner_radius = r;
 
     v.widgets.open.bg_fill = t.alpha(t.bg_raised, 240);
     v.widgets.open.weak_bg_fill = t.alpha(t.bg_raised, 200);
-    v.widgets.open.bg_stroke = Stroke::new(1.0, t.accent);
-    v.widgets.open.fg_stroke = Stroke::new(1.0, t.ink);
+    v.widgets.open.bg_stroke = Stroke::new(1.0_f32, t.accent);
+    v.widgets.open.fg_stroke = Stroke::new(1.0_f32, t.ink);
     v.widgets.open.corner_radius = r;
 
     let mut style = (*ctx.style()).clone();
@@ -574,7 +574,7 @@ pub fn icon_button_state(
         painter.rect_stroke(
             rect,
             CornerRadius::same(9),
-            Stroke::new(1.0, theme.alpha(theme.accent, 180)),
+            Stroke::new(1.0_f32, theme.alpha(theme.accent, 180)),
             StrokeKind::Inside,
         );
     }
@@ -610,7 +610,7 @@ pub fn round_button(
         painter.circle_stroke(
             rect.center(),
             diameter * 0.5 - 0.5,
-            Stroke::new(1.0, theme.accent_hi),
+            Stroke::new(1.0_f32, theme.accent_hi),
         );
     }
     paint_icon(
@@ -631,7 +631,7 @@ pub fn text_button(ui: &mut Ui, theme: &Theme, label: &str, primary: bool) -> Re
     };
     let btn = egui::Button::new(RichText::new(label).font(semibold(13.0)).color(fg))
         .fill(bg)
-        .stroke(Stroke::new(1.0, stroke))
+        .stroke(Stroke::new(1.0_f32, stroke))
         .corner_radius(CornerRadius::same(99))
         .min_size(Vec2::new(0.0, 34.0));
     ui.add(btn)
@@ -640,7 +640,7 @@ pub fn text_button(ui: &mut Ui, theme: &Theme, label: &str, primary: bool) -> Re
 pub fn small_button(ui: &mut Ui, theme: &Theme, label: &str) -> Response {
     let btn = egui::Button::new(RichText::new(label).font(medium(12.0)).color(theme.ink))
         .fill(theme.alpha(theme.bg_raised, 180))
-        .stroke(Stroke::new(1.0, theme.line_soft))
+        .stroke(Stroke::new(1.0_f32, theme.line_soft))
         .corner_radius(CornerRadius::same(99))
         .min_size(Vec2::new(0.0, 28.0));
     ui.add(btn)
@@ -662,7 +662,7 @@ pub fn section_label(ui: &mut Ui, theme: &Theme, text: &str) {
         let p = ui.painter();
         p.line_segment(
             [r.left_center(), r.right_center()],
-            Stroke::new(1.5, theme.accent),
+            Stroke::new(1.5_f32, theme.accent),
         );
         ui.label(
             RichText::new(text.to_uppercase())
@@ -766,7 +766,7 @@ pub fn text_field(
 ) -> Response {
     let resp = egui::Frame::new()
         .fill(theme.field)
-        .stroke(Stroke::new(1.0, theme.line_soft))
+        .stroke(Stroke::new(1.0_f32, theme.line_soft))
         .corner_radius(CornerRadius::same(10))
         .inner_margin(Margin::symmetric(10, 7))
         .show(ui, |ui| {
@@ -815,7 +815,7 @@ pub fn paint_kind_glyph(painter: &Painter, center: Pos2, radius: f32, icon: Icon
         center,
         radius,
         Stroke::new(
-            1.0,
+            1.0_f32,
             Color32::from_rgba_unmultiplied(color.r(), color.g(), color.b(), 150),
         ),
     );

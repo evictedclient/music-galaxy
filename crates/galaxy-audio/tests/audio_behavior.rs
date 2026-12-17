@@ -214,7 +214,7 @@ fn synth_is_finite_bounded_and_audible_across_seeds_and_moods() {
             // The stereo image must actually have width (pads, pan, delay, air).
             let mut width = 0.0f32;
             let mut count = 0usize;
-            for pair in buf.chunks_exact(2).take(sr as usize * 2) {
+            for pair in buf.as_chunks::<2>().0.iter().take(sr as usize * 2) {
                 width += (pair[0] - pair[1]).abs();
                 count += 1;
             }

@@ -268,7 +268,7 @@ impl DemoSynth {
         let mut interleaved = vec![0.0f32; frames * 2];
         self.fill(&mut interleaved, 2);
         let mut mono = Vec::with_capacity(frames);
-        for ch in interleaved.chunks_exact(2) {
+        for ch in interleaved.as_chunks::<2>().0 {
             mono.push((ch[0] + ch[1]) * 0.5);
         }
         let mut analyzer = Analyzer::new(self.sample_rate);

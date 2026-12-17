@@ -609,7 +609,7 @@ impl MusicGalaxyApp {
                         Pos2::new(rect2.center().x, c.line_end.y),
                         Pos2::new(rect2.center().x, rect2.top()),
                     ],
-                    Stroke::new(1.0, t.alpha(t.accent, 120)),
+                    Stroke::new(1.0_f32, t.alpha(t.accent, 120)),
                 );
                 painter.rect_filled(
                     padded2,
@@ -619,7 +619,7 @@ impl MusicGalaxyApp {
                 painter.rect_stroke(
                     padded2,
                     CornerRadius::same(7),
-                    Stroke::new(1.0, t.alpha(t.accent, 180)),
+                    Stroke::new(1.0_f32, t.alpha(t.accent, 180)),
                     StrokeKind::Inside,
                 );
                 painter.galley(
@@ -687,7 +687,7 @@ impl MusicGalaxyApp {
                 ui.set_width(width);
                 Frame::new()
                     .fill(t.panel_strong)
-                    .stroke(Stroke::new(1.0, t.alpha(accent, 150)))
+                    .stroke(Stroke::new(1.0_f32, t.alpha(accent, 150)))
                     .corner_radius(CornerRadius::same(14))
                     .inner_margin(Margin::same(13))
                     .show(ui, |ui| {
@@ -758,7 +758,7 @@ impl MusicGalaxyApp {
                                 ui.allocate_exact_size(Vec2::new(1.0, 22.0), Sense::hover());
                             ui.painter().line_segment(
                                 [d_rect.center_top(), d_rect.center_bottom()],
-                                Stroke::new(1.0, t.line_soft),
+                                Stroke::new(1.0_f32, t.line_soft),
                             );
 
                             // ---------- breadcrumbs ----------
@@ -883,7 +883,7 @@ impl MusicGalaxyApp {
                                             .color(if self.sync.active { t.muted } else { t.ink }),
                                     )
                                     .fill(t.alpha(t.bg_raised, 180))
-                                    .stroke(Stroke::new(1.0, t.line_soft))
+                                    .stroke(Stroke::new(1.0_f32, t.line_soft))
                                     .corner_radius(CornerRadius::same(99))
                                     .min_size(Vec2::new(52.0, 28.0));
                                     let resp = ui.add_enabled(!self.sync.active, btn);
@@ -934,7 +934,7 @@ impl MusicGalaxyApp {
                                     srect,
                                     CornerRadius::same(15),
                                     Stroke::new(
-                                        1.0,
+                                        1.0_f32,
                                         if hovered {
                                             t.alpha(t.accent, 170)
                                         } else {
@@ -998,7 +998,7 @@ impl MusicGalaxyApp {
             .show(ctx, |ui| {
                 Frame::new()
                     .fill(t.panel_soft)
-                    .stroke(Stroke::new(1.0, t.line_soft))
+                    .stroke(Stroke::new(1.0_f32, t.line_soft))
                     .corner_radius(CornerRadius::same(22))
                     .inner_margin(Margin::same(8))
                     .show(ui, |ui| {
@@ -1083,7 +1083,7 @@ impl MusicGalaxyApp {
                 let inner_w = deck_w - 28.0;
                 let frame_resp = Frame::new()
                     .fill(t.panel_strong)
-                    .stroke(Stroke::new(1.0, t.line_soft))
+                    .stroke(Stroke::new(1.0_f32, t.line_soft))
                     .corner_radius(CornerRadius::same(22))
                     .inner_margin(Margin::symmetric(14, 10))
                     .show(ui, |ui| {
@@ -1361,12 +1361,12 @@ impl MusicGalaxyApp {
                     Pos2::new(rect.left(), line_y),
                     Pos2::new(rect.right(), line_y),
                 ],
-                Stroke::new(3.0, t.alpha(t.line, 210)),
+                Stroke::new(3.0_f32, t.alpha(t.line, 210)),
             );
             let fill_x = rect.left() + rect.width() * frac;
             ui.painter().line_segment(
                 [Pos2::new(rect.left(), line_y), Pos2::new(fill_x, line_y)],
-                Stroke::new(3.0, t.accent),
+                Stroke::new(3.0_f32, t.accent),
             );
             ui.painter().circle_filled(
                 Pos2::new(fill_x, line_y),
@@ -1400,7 +1400,7 @@ impl MusicGalaxyApp {
                 ui.set_width(width);
                 Frame::new()
                     .fill(t.panel_strong)
-                    .stroke(Stroke::new(1.0, t.line_soft))
+                    .stroke(Stroke::new(1.0_f32, t.line_soft))
                     .corner_radius(CornerRadius::same(16))
                     .inner_margin(Margin::same(14))
                     .show(ui, |ui| {
@@ -1505,7 +1505,7 @@ impl MusicGalaxyApp {
                 ui.set_width(296.0);
                 Frame::new()
                     .fill(t.panel_strong)
-                    .stroke(Stroke::new(1.0, t.line_soft))
+                    .stroke(Stroke::new(1.0_f32, t.line_soft))
                     .corner_radius(CornerRadius::same(16))
                     .inner_margin(Margin::same(14))
                     .show(ui, |ui| {
@@ -1570,7 +1570,7 @@ impl MusicGalaxyApp {
                 ui.set_width(width);
                 Frame::new()
                     .fill(t.panel_strong)
-                    .stroke(Stroke::new(1.0, t.alpha(t.accent, 90)))
+                    .stroke(Stroke::new(1.0_f32, t.alpha(t.accent, 90)))
                     .corner_radius(CornerRadius::same(18))
                     .inner_margin(Margin::same(14))
                     .show(ui, |ui| {
@@ -1794,7 +1794,7 @@ impl MusicGalaxyApp {
                 ui.set_width(mw);
                 Frame::new()
                     .fill(t.panel_strong)
-                    .stroke(Stroke::new(1.0, t.line))
+                    .stroke(Stroke::new(1.0_f32, t.line))
                     .corner_radius(CornerRadius::same(20))
                     .inner_margin(Margin::same(20))
                     .show(ui, |ui| {
@@ -1843,7 +1843,7 @@ impl MusicGalaxyApp {
         if let Some(session) = &self.session {
             Frame::new()
                 .fill(t.alpha(t.good, 20))
-                .stroke(Stroke::new(1.0, t.alpha(t.good, 90)))
+                .stroke(Stroke::new(1.0_f32, t.alpha(t.good, 90)))
                 .corner_radius(CornerRadius::same(12))
                 .inner_margin(Margin::same(12))
                 .show(ui, |ui| {
@@ -2090,7 +2090,7 @@ impl MusicGalaxyApp {
         if self.soloist.connected {
             Frame::new()
                 .fill(t.alpha(t.good, 20))
-                .stroke(Stroke::new(1.0, t.alpha(t.good, 90)))
+                .stroke(Stroke::new(1.0_f32, t.alpha(t.good, 90)))
                 .corner_radius(CornerRadius::same(12))
                 .inner_margin(Margin::same(10))
                 .show(ui, |ui| {
@@ -2248,7 +2248,7 @@ impl MusicGalaxyApp {
                             .color(t.ink),
                     )
                     .fill(t.alpha(t.bg_raised, 220))
-                    .stroke(Stroke::new(1.0, t.line))
+                    .stroke(Stroke::new(1.0_f32, t.line))
                     .corner_radius(CornerRadius::same(99))
                     .min_size(Vec2::new(170.0, 34.0)),
                 )
@@ -2318,7 +2318,7 @@ impl MusicGalaxyApp {
                 ui.painter().rect_stroke(
                     rect,
                     CornerRadius::same(10),
-                    Stroke::new(1.0, t.alpha(t.accent, 130)),
+                    Stroke::new(1.0_f32, t.alpha(t.accent, 130)),
                     StrokeKind::Inside,
                 );
             } else if resp.hovered() {
@@ -2329,7 +2329,7 @@ impl MusicGalaxyApp {
             ui.painter().circle_stroke(
                 rect.left_center() + Vec2::new(16.0, 0.0),
                 6.0,
-                Stroke::new(1.5, c),
+                Stroke::new(1.5_f32, c),
             );
             if selected {
                 ui.painter().circle_filled(
@@ -2523,7 +2523,7 @@ impl MusicGalaxyApp {
                 painter.rect_stroke(
                     rect,
                     CornerRadius::same(8),
-                    Stroke::new(1.0, t.alpha(t.ink, 44)),
+                    Stroke::new(1.0_f32, t.alpha(t.ink, 44)),
                     StrokeKind::Inside,
                 );
                 drew_remote = true;
@@ -2580,7 +2580,7 @@ impl MusicGalaxyApp {
                         };
                         Frame::new()
                             .fill(t.panel_strong)
-                            .stroke(Stroke::new(1.0, t.alpha(color, (140.0 * alpha) as u8)))
+                            .stroke(Stroke::new(1.0_f32, t.alpha(color, (140.0 * alpha) as u8)))
                             .corner_radius(CornerRadius::same(12))
                             .inner_margin(Margin::symmetric(12, 9))
                             .show(ui, |ui| {
@@ -2792,7 +2792,7 @@ fn paint_brand(painter: &egui::Painter, rect: Rect, t: &Theme) {
     }
     painter.add(egui::Shape::line(
         orbit,
-        Stroke::new(1.2, t.alpha(t.accent, 190)),
+        Stroke::new(1.2_f32, t.alpha(t.accent, 190)),
     ));
     painter.circle_filled(c, 3.4, t.accent);
     painter.circle_filled(c + Vec2::new(8.5, -5.2), 1.5, t.accent_hi);
@@ -2842,7 +2842,7 @@ fn status_chip(ui: &mut Ui, label: &str, dot: Color32, t: &Theme) -> egui::Respo
     ui.painter().rect_stroke(
         rect,
         CornerRadius::same(14),
-        Stroke::new(1.0, t.line_soft),
+        Stroke::new(1.0_f32, t.line_soft),
         StrokeKind::Inside,
     );
     ui.painter()
@@ -2905,7 +2905,7 @@ fn search_row(ui: &mut Ui, t: &Theme, hit: &SearchHit, selected: bool) -> egui::
         p.rect_stroke(
             rect,
             CornerRadius::same(10),
-            Stroke::new(1.0, t.alpha(t.accent, 110)),
+            Stroke::new(1.0_f32, t.alpha(t.accent, 110)),
             StrokeKind::Inside,
         );
     } else if resp.hovered() {
@@ -2963,7 +2963,7 @@ fn remote_row(
         p.rect_stroke(
             rect,
             CornerRadius::same(10),
-            Stroke::new(1.0, t.alpha(t.ion, 110)),
+            Stroke::new(1.0_f32, t.alpha(t.ion, 110)),
             StrokeKind::Inside,
         );
     } else if resp.hovered() {
@@ -3017,7 +3017,7 @@ pub(crate) fn paint_procedural_cover(
     painter.rect_stroke(
         rect,
         CornerRadius::same(8),
-        Stroke::new(1.0, t.alpha(t.ink, 34)),
+        Stroke::new(1.0_f32, t.alpha(t.ink, 34)),
         StrokeKind::Inside,
     );
     let seed = initial.chars().next().map(|c| c as u32).unwrap_or(7);
@@ -3055,7 +3055,7 @@ pub(crate) fn paint_procedural_cover(
         }
         painter.add(egui::Shape::line(
             pts,
-            Stroke::new(1.0, t.alpha(t.ink, 50 + i as u8 * 16)),
+            Stroke::new(1.0_f32, t.alpha(t.ink, 50 + i as u8 * 16)),
         ));
     }
     let letter = initial
