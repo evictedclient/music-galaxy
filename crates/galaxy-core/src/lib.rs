@@ -18,7 +18,9 @@ pub mod settings;
 pub mod vibe;
 
 pub use camera::{CameraFrame, OrbitCamera};
-pub use constellations::{build_constellations, constellation_segments, Constellation, ConstellationKind};
+pub use constellations::{
+    build_constellations, constellation_segments, Constellation, ConstellationKind,
+};
 pub use discovery::{
     build_discovery, search_library, similar_artists_to, similar_tracks_to, DiscoveryItem,
     DiscoveryKind, DiscoverySet, SearchHit, SearchKind,
@@ -27,12 +29,10 @@ pub use genres::{canonical_genre, genre_color, genre_def, genre_defs, mood_color
 pub use history::{capture_snapshot, month_key, upsert_snapshot};
 pub use layout::{LayoutNode, LayoutOrbit, NodeKind, UniverseLayout};
 pub use model::{
-    Album, Artist, Genre, Library, LibrarySource, LibraryStats, PlayEvent, Playlist, PlaylistOrigin,
-    TasteSnapshot, Track,
+    Album, Artist, Genre, Library, LibrarySource, LibraryStats, PlayEvent, Playlist,
+    PlaylistOrigin, TasteSnapshot, Track,
 };
 pub use palette::{palette, palette_ids, PaletteId, PaletteSpec};
 pub use rng::{hash01, str_seed, Rng};
-pub use settings::{
-    AppSettings, ColorMode, LabelDensity, LayoutStyle, VisualSettings,
-};
+pub use settings::{AppSettings, ColorMode, LabelDensity, LayoutStyle, VisualSettings};
 pub use vibe::Vibe;

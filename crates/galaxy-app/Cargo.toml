@@ -26,3 +26,4 @@ serde_json.workspace = true
 reqwest.workspace = true
 image.workspace = true
 pollster.workspace = true
+webbrowser.workspace = true

@@ -8,6 +8,7 @@ license.workspace = true
 [dependencies]
 galaxy-core.workspace = true
 galaxy-generator.workspace = true
+galaxy-audio.workspace = true
 wgpu.workspace = true
 bytemuck.workspace = true
 glam.workspace = true

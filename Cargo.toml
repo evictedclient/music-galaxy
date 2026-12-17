@@ -13,7 +13,7 @@ members = [
 [workspace.package]
 version = "0.1.0"
 edition = "2021"
-rust-version = "1.80"
+rust-version = "1.87"
 authors = ["Music Galaxy"]
 license = "MIT"
 repository = "https://github.com/evictedclient/music-galaxy"
@@ -42,7 +42,7 @@ wgpu = "24.0"
 egui = "0.31.1"
 eframe = { version = "0.31.1", default-features = false, features = ["wgpu", "default_fonts"] }
 pollster = "0.4"
-image = { version = "0.25", default-features = false, features = ["png"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
 webbrowser = "1"
 
 [profile.release]

@@ -182,8 +182,21 @@ pub fn genre_defs() -> Vec<Genre> {
 pub fn canonical_genre(raw: &str) -> &'static str {
     let raw = raw.to_lowercase();
     let order = [
-        "metal", "classical", "soundtrack", "hiphop", "rnb", "jazz", "latin", "folk", "ambient",
-        "lofi", "electronic", "indie", "rock", "pop", "eclectic",
+        "metal",
+        "classical",
+        "soundtrack",
+        "hiphop",
+        "rnb",
+        "jazz",
+        "latin",
+        "folk",
+        "ambient",
+        "lofi",
+        "electronic",
+        "indie",
+        "rock",
+        "pop",
+        "eclectic",
     ];
     for id in order {
         let def = genre_def(id);

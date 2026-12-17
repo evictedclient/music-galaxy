@@ -944,6 +944,7 @@ dependencies = [
  "reqwest",
  "serde",
  "serde_json",
+ "webbrowser",
  "wgpu",
 ]
 
@@ -987,6 +988,7 @@ name = "galaxy-render"
 version = "0.1.0"
 dependencies = [
  "bytemuck",
+ "galaxy-audio",
  "galaxy-core",
  "galaxy-generator",
  "glam",
@@ -1000,6 +1002,7 @@ name = "galaxy-spotify"
 version = "0.1.0"
 dependencies = [
  "base64 0.22.1",
+ "chrono",
  "galaxy-core",
  "rand 0.8.8",
  "reqwest",
@@ -1007,6 +1010,7 @@ dependencies = [
  "serde_json",
  "sha2",
  "tungstenite",
+ "webbrowser",
 ]
 
 [[package]]
@@ -1434,6 +1438,8 @@ dependencies = [
  "num-traits",
  "png",
  "tiff",
+ "zune-core",
+ "zune-jpeg",
 ]
 
 [[package]]

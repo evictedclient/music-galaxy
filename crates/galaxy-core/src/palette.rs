@@ -2,19 +2,14 @@ use serde::{Deserialize, Serialize};
 
 /// Four hand-tuned observatory palettes. UI colors are sRGB; the renderer
 /// linearises the accents before uploading them to the GPU.
-#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, Debug, Default, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "snake_case")]
 pub enum PaletteId {
+    #[default]
     Observatory,
     Aurora,
     Ember,
     Celadon,
-}
-
-impl Default for PaletteId {
-    fn default() -> Self {
-        Self::Observatory
-    }
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -122,10 +117,7 @@ pub fn palette_ids() -> [PaletteId; 4] {
 }
 
 pub fn palette(id: PaletteId) -> &'static PaletteSpec {
-    PALETTES
-        .iter()
-        .find(|p| p.id == id)
-        .unwrap_or(&PALETTES[0])
+    PALETTES.iter().find(|p| p.id == id).unwrap_or(&PALETTES[0])
 }
 
 /// sRGB `[0, 255]` to linear `[0, 1]`.

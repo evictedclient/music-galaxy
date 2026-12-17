@@ -47,7 +47,9 @@ pub struct DiscoverySet {
 
 impl DiscoverySet {
     pub fn is_empty(&self) -> bool {
-        self.similar_tracks.is_empty() && self.nearby_artists.is_empty() && self.unexplored.is_empty()
+        self.similar_tracks.is_empty()
+            && self.nearby_artists.is_empty()
+            && self.unexplored.is_empty()
     }
 
     pub fn all(&self) -> impl Iterator<Item = &DiscoveryItem> {
@@ -106,11 +108,16 @@ fn clean_play_norm(track: &Track, max_play: f32) -> f32 {
     }
 }
 
-fn shared_track_score(seed: &Track, seed_vibes: &[(Vibe, String)], candidate: &Track) -> (f32, usize) {
+fn shared_track_score(
+    seed: &Track,
+    seed_vibes: &[(Vibe, String)],
+    candidate: &Track,
+) -> (f32, usize) {
     let mut best_sim = -1.0f32;
     let mut best_i = 0usize;
     for (i, (v, g)) in seed_vibes.iter().enumerate() {
-        let sim = candidate.vibe.similarity(v) * 0.72 + genre_similarity(&candidate.genre_id, g) * 0.28;
+        let sim =
+            candidate.vibe.similarity(v) * 0.72 + genre_similarity(&candidate.genre_id, g) * 0.28;
         if sim > best_sim {
             best_sim = sim;
             best_i = i;
@@ -140,10 +147,8 @@ pub fn build_discovery(library: &Library) -> DiscoverySet {
     // ---------- similar tracks ----------
     let top_tracks = library.top_tracks(6);
     let seeds: Vec<&Track> = top_tracks.iter().take(5).copied().collect();
-    let seed_vibes: Vec<(Vibe, String)> = seeds
-        .iter()
-        .map(|t| (t.vibe, t.genre_id.clone()))
-        .collect();
+    let seed_vibes: Vec<(Vibe, String)> =
+        seeds.iter().map(|t| (t.vibe, t.genre_id.clone())).collect();
     let seed_ids: HashMap<&str, usize> = seeds
         .iter()
         .enumerate()
@@ -162,7 +167,11 @@ pub fn build_discovery(library: &Library) -> DiscoverySet {
             + centroid.similarity(&candidate.vibe) * 0.12
             + (1.0 - clean_play_norm(candidate, max_play)) * 0.13
             + candidate.popularity * 0.06;
-        if seeds.iter().any(|s| s.artist_ids.iter().any(|a| candidate.artist_ids.contains(a))) {
+        if seeds.iter().any(|s| {
+            s.artist_ids
+                .iter()
+                .any(|a| candidate.artist_ids.contains(a))
+        }) {
             score -= 0.07;
         }
         if seeds.iter().any(|s| s.album_id == candidate.album_id) {
@@ -274,10 +283,14 @@ pub fn build_discovery(library: &Library) -> DiscoverySet {
         if own_tracks.is_empty() {
             continue;
         }
-        let centroid_a = artist_centroids.get(&artist.id).copied().unwrap_or(artist.vibe);
+        let centroid_a = artist_centroids
+            .get(&artist.id)
+            .copied()
+            .unwrap_or(artist.vibe);
         let (mut best_sim, mut best_name) = (-1.0f32, String::new());
         for (_, name, v) in &top_artist_centroids {
-            let sim = centroid_a.similarity(v) + genre_similarity(&artist.genre_id, &genre_of_top(&library, name)) * 0.12;
+            let sim = centroid_a.similarity(v)
+                + genre_similarity(&artist.genre_id, &genre_of_top(library, name)) * 0.12;
             if sim > best_sim {
                 best_sim = sim;
                 best_name = name.clone();
@@ -288,7 +301,11 @@ pub fn build_discovery(library: &Library) -> DiscoverySet {
         }
         let plays: f32 = own_tracks.iter().map(|t| t.play_count as f32).sum();
         let novelty = 1.0 - (plays / (max_play * 10.0).max(1.0)).clamp(0.0, 1.0);
-        let score = (best_sim * 0.55 + centroid.similarity(&centroid_a) * 0.22 + novelty * 0.13 + artist.popularity * 0.10).clamp(0.0, 1.0);
+        let score = (best_sim * 0.55
+            + centroid.similarity(&centroid_a) * 0.22
+            + novelty * 0.13
+            + artist.popularity * 0.10)
+            .clamp(0.0, 1.0);
         artist_scored.push((score, artist, best_name));
     }
     artist_scored.sort_by(|a, b| {
@@ -309,7 +326,11 @@ pub fn build_discovery(library: &Library) -> DiscoverySet {
             entity_id: artist.id.clone(),
             node_id: Some(artist_node_id(&artist.id)),
             title: artist.name.clone(),
-            subtitle: format!("{} · {} tracks", library.genre_name(&artist.genre_id), library.tracks_for_artist(&artist.id).len()),
+            subtitle: format!(
+                "{} · {} tracks",
+                library.genre_name(&artist.genre_id),
+                library.tracks_for_artist(&artist.id).len()
+            ),
             reason: format!("A natural companion to {near_name}"),
             score,
             genre_id: artist.genre_id.clone(),
@@ -429,9 +450,17 @@ pub fn similar_tracks_to(library: &Library, track_id: &str, limit: usize) -> Vec
             title: t.name.clone(),
             subtitle: format!("{} · {}", t.artist_name, t.album_name),
             reason: if t.genre_id == seed.genre_id {
-                format!("Shares the {} arm with “{}”", library.genre_name(&t.genre_id), seed.name)
+                format!(
+                    "Shares the {} arm with “{}”",
+                    library.genre_name(&t.genre_id),
+                    seed.name
+                )
             } else {
-                format!("Drifts in from {} toward “{}”", library.genre_name(&t.genre_id), seed.name)
+                format!(
+                    "Drifts in from {} toward “{}”",
+                    library.genre_name(&t.genre_id),
+                    seed.name
+                )
             },
             score: score.clamp(0.0, 1.0),
             genre_id: t.genre_id.clone(),
@@ -470,11 +499,18 @@ pub fn similar_artists_to(library: &Library, artist_id: &str, limit: usize) -> V
             entity_id: a.id.clone(),
             node_id: Some(artist_node_id(&a.id)),
             title: a.name.clone(),
-            subtitle: format!("{} · {} tracks", library.genre_name(&a.genre_id), library.tracks_for_artist(&a.id).len()),
+            subtitle: format!(
+                "{} · {} tracks",
+                library.genre_name(&a.genre_id),
+                library.tracks_for_artist(&a.id).len()
+            ),
             reason: if a.genre_id == seed.genre_id {
                 format!("Another bright star in {}", library.genre_name(&a.genre_id))
             } else {
-                format!("A nearby constellation from {}", library.genre_name(&a.genre_id))
+                format!(
+                    "A nearby constellation from {}",
+                    library.genre_name(&a.genre_id)
+                )
             },
             score: score.clamp(0.0, 1.0),
             genre_id: a.genre_id.clone(),
@@ -562,7 +598,10 @@ pub fn search_library(library: &Library, query: &str, limit: usize) -> Vec<Searc
         let artist_s = score_text(&t.artist_name, q) * 0.42;
         let album_s = score_text(&t.album_name, q) * 0.28;
         // A combined haystack lets "artist + album" or "artist + title" queries match.
-        let combined = format!("{} {} {} {}", t.name, t.artist_name, t.album_name, t.genre_id);
+        let combined = format!(
+            "{} {} {} {}",
+            t.name, t.artist_name, t.album_name, t.genre_id
+        );
         let combined_s = if title_s > 0.0 || artist_s > 0.0 || album_s > 0.0 {
             0.0
         } else {
@@ -650,7 +689,9 @@ mod tests {
     fn search_handles_prefix_artist_and_multiword() {
         let lib = demo();
         let hits = search_library(&lib, "neon", 20);
-        assert!(hits.iter().any(|h| h.kind == SearchKind::Artist && h.title == "Neon Meridian"));
+        assert!(hits
+            .iter()
+            .any(|h| h.kind == SearchKind::Artist && h.title == "Neon Meridian"));
         let galaxy = search_library(&lib, "ambient", 10);
         assert!(galaxy.iter().any(|h| h.kind == SearchKind::Galaxy));
         let none = search_library(&lib, "zzzzzzzz", 10);

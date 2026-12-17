@@ -366,8 +366,7 @@ pub fn galaxy_nebulae(layout: &UniverseLayout) -> Vec<NebulaPuff> {
                 let rf = (0.12 + 0.36 * t + rng.signed() * 0.025).clamp(0.08, 0.50);
                 let theta = rotation + arm * PI + 4.1 * t + rng.signed() * 0.16;
                 let yfrac = rng.signed() * (0.045 + 0.02 * t);
-                let size_ratio =
-                    ((0.48 + 0.52 * rng.unit()) * (0.95 - 0.12 * t)).clamp(0.45, 1.10);
+                let size_ratio = ((0.48 + 0.52 * rng.unit()) * (0.95 - 0.12 * t)).clamp(0.45, 1.10);
                 (rf, theta, yfrac, size_ratio, 0.06)
             };
 
@@ -688,9 +687,12 @@ mod tests {
         }
         // Heavily skewed to dim stars.
         assert!(dim as f32 / 4096.0 > 0.62, "only {dim} dim stars");
-        assert!(very_bright as f32 / 4096.0 < 0.16, "{very_bright} very bright");
+        assert!(
+            very_bright as f32 / 4096.0 < 0.16,
+            "{very_bright} very bright"
+        );
         // A small but real feature-star population.
-        assert!(feature >= 15 && feature < 500, "feature count {feature}");
+        assert!((15..500).contains(&feature), "feature count {feature}");
         // Uniform on the sphere: every octant gets a healthy share.
         assert!(octants.iter().all(|&n| n > 380), "octants {octants:?}");
         assert_ne!(a, starfield(4096, 43));
@@ -717,7 +719,11 @@ mod tests {
                 let pos = Vec3::from_array(p.position);
                 let d = pos.distance(galaxy.position);
                 assert!(pos.is_finite(), "non-finite dust position");
-                assert!(d <= galaxy.radius * 1.001, "dust escaped galaxy: {d} > {}", galaxy.radius);
+                assert!(
+                    d <= galaxy.radius * 1.001,
+                    "dust escaped galaxy: {d} > {}",
+                    galaxy.radius
+                );
                 assert!(finite_color(p.color), "bad dust color {:?}", p.color);
                 assert!(p.size.is_finite() && p.size > 0.0 && p.size <= 2.4);
                 assert!(p.phase.is_finite());
@@ -731,7 +737,11 @@ mod tests {
             }
             assert!(arm > 0 && bulge > 0);
             // Flattened disc: mean |y| is a small fraction of the radius.
-            assert!(abs_y / per as f64 <= 0.055, "disc too thick: {}", abs_y / per as f64);
+            assert!(
+                abs_y / per as f64 <= 0.055,
+                "disc too thick: {}",
+                abs_y / per as f64
+            );
         }
         // per_galaxy = 4000 stays fast and bounded.
         let big = galaxy_dust(&layout, 4000);
@@ -751,7 +761,10 @@ mod tests {
 
         let bulge = slice.iter().filter(|p| p.kind == 1.0).count();
         let bulge_frac = bulge as f32 / per as f32;
-        assert!((0.19..=0.29).contains(&bulge_frac), "bulge fraction {bulge_frac}");
+        assert!(
+            (0.19..=0.29).contains(&bulge_frac),
+            "bulge fraction {bulge_frac}"
+        );
 
         // Unwind the logarithmic arms and fold them together with a doubled
         // angle. Concentrated arms give a long resultant vector; a uniform disc
@@ -778,8 +791,14 @@ mod tests {
         }
         assert!(n > 2500);
         let concentration = ((sx * sx + sy * sy).sqrt() / n as f64) as f32;
-        assert!(concentration > 0.55, "arms are not concentrated: {concentration}");
-        assert!(rmax - rmin > 0.6, "arms do not span the disc: {rmin}..{rmax}");
+        assert!(
+            concentration > 0.55,
+            "arms are not concentrated: {concentration}"
+        );
+        assert!(
+            rmax - rmin > 0.6,
+            "arms do not span the disc: {rmin}..{rmax}"
+        );
     }
 
     #[test]
@@ -867,7 +886,10 @@ mod tests {
                 p.emissive,
                 p.seed,
             ] {
-                assert!(field.is_finite() && (0.0..=1.0).contains(&field), "bad {field}");
+                assert!(
+                    field.is_finite() && (0.0..=1.0).contains(&field),
+                    "bad {field}"
+                );
             }
             assert!(p.seed >= 0.0);
             match p.style {
@@ -934,8 +956,16 @@ mod tests {
     #[test]
     fn rings_only_apply_to_albums_with_expected_ranges() {
         let layout = demo_layout();
-        for (_, node) in layout.galaxies().chain(layout.artists()).chain(layout.tracks()) {
-            assert!(planet_ring(node).is_none(), "non-album {} got a ring", node.id);
+        for (_, node) in layout
+            .galaxies()
+            .chain(layout.artists())
+            .chain(layout.tracks())
+        {
+            assert!(
+                planet_ring(node).is_none(),
+                "non-album {} got a ring",
+                node.id
+            );
         }
         let albums: Vec<&LayoutNode> = layout.albums().map(|(_, n)| n).collect();
         let mut ringed = 0usize;
@@ -968,16 +998,18 @@ mod tests {
                     );
                 }
                 let dist_to_warm = |c: [f32; 3]| -> f32 {
-                    ((c[0] - warm[0]).powi(2)
-                        + (c[1] - warm[1]).powi(2)
-                        + (c[2] - warm[2]).powi(2))
+                    ((c[0] - warm[0]).powi(2) + (c[1] - warm[1]).powi(2) + (c[2] - warm[2]).powi(2))
                         .sqrt()
                 };
                 assert!(dist_to_warm(r.color) <= dist_to_warm(base) + 1e-4);
             }
         }
         let fraction = ringed as f32 / albums.len() as f32;
-        assert!((0.22..=0.50).contains(&fraction), "ring fraction {fraction} ({ringed}/{})", albums.len());
+        assert!(
+            (0.22..=0.50).contains(&fraction),
+            "ring fraction {fraction} ({ringed}/{})",
+            albums.len()
+        );
         assert!(ringed > 0);
     }
 }

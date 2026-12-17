@@ -6,11 +6,14 @@ use crate::genres::genre_def;
 use crate::rng::str_seed;
 use crate::vibe::Vibe;
 
-#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
+#[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq)]
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum LibrarySource {
+    #[default]
     Demo,
-    Spotify { user_id: String },
+    Spotify {
+        user_id: String,
+    },
 }
 
 impl LibrarySource {
@@ -223,12 +226,6 @@ pub struct Library {
     pub fetched_at: i64,
 }
 
-impl Default for LibrarySource {
-    fn default() -> Self {
-        LibrarySource::Demo
-    }
-}
-
 fn half() -> f32 {
     0.5
 }
@@ -311,13 +308,20 @@ impl Library {
     }
 
     pub fn tracks_for_album(&self, album_id: &str) -> Vec<&Track> {
-        let mut out: Vec<&Track> = self.tracks.iter().filter(|t| t.album_id == album_id).collect();
+        let mut out: Vec<&Track> = self
+            .tracks
+            .iter()
+            .filter(|t| t.album_id == album_id)
+            .collect();
         out.sort_by_key(|t| (t.track_number, t.name.as_str()));
         out
     }
 
     pub fn tracks_for_genre(&self, genre_id: &str) -> Vec<&Track> {
-        self.tracks.iter().filter(|t| t.genre_id == genre_id).collect()
+        self.tracks
+            .iter()
+            .filter(|t| t.genre_id == genre_id)
+            .collect()
     }
 
     pub fn playlist_tracks(&self, playlist_id: &str) -> Vec<&Track> {
@@ -336,7 +340,8 @@ impl Library {
     pub fn artist_scores(&self) -> Vec<(String, f32)> {
         let mut map: HashMap<&str, f32> = HashMap::new();
         for t in &self.tracks {
-            let score = t.play_count as f32 + if t.favourite { 4.0 } else { 0.0 }
+            let score = t.play_count as f32
+                + if t.favourite { 4.0 } else { 0.0 }
                 + if t.saved { 0.6 } else { 0.0 }
                 + 0.2;
             for artist_id in &t.artist_ids {
@@ -391,9 +396,7 @@ impl Library {
             raw.insert(g.id.clone(), 0.0);
         }
         for t in &self.tracks {
-            let score = t.play_count as f32
-                + if t.favourite { 3.0 } else { 0.0 }
-                + 0.35;
+            let score = t.play_count as f32 + if t.favourite { 3.0 } else { 0.0 } + 0.35;
             *raw.entry(t.genre_id.clone()).or_insert(0.0) += score;
         }
         let total: f32 = raw.values().sum();
@@ -557,9 +560,8 @@ impl Library {
             p.track_ids
                 .retain(|id| track_ids.contains(id) && seen.insert(id.clone()));
         }
-        self.recent
-            .retain(|e| track_ids.contains(&e.track_id));
-        self.recent.sort_by(|a, b| b.played_at.cmp(&a.played_at));
+        self.recent.retain(|e| track_ids.contains(&e.track_id));
+        self.recent.sort_by_key(|e| std::cmp::Reverse(e.played_at));
         self.snapshots.sort_by(|a, b| a.period.cmp(&b.period));
         for t in &mut self.tracks {
             if t.cover_url.is_none() {

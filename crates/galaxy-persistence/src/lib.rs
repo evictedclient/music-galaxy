@@ -256,10 +256,7 @@ fn read_library(path: &Path) -> Option<Library> {
 /// Resolve the data directory from an injected environment lookup. Split out
 /// from [`Store::discover`] so platform rules are testable without mutating
 /// process environment variables.
-fn resolve_root(
-    is_windows: bool,
-    get: impl Fn(&str) -> Option<OsString>,
-) -> PathBuf {
+fn resolve_root(is_windows: bool, get: impl Fn(&str) -> Option<OsString>) -> PathBuf {
     let non_empty = |key: &str| get(key).filter(|value| !value.is_empty());
 
     if let Some(override_dir) = non_empty(DATA_DIR_ENV) {
@@ -373,13 +370,18 @@ mod tests {
         // Root does not exist yet? It does, but files are absent.
         assert_eq!(store.load_settings(), AppSettings::default());
 
-        let mut settings = AppSettings::default();
-        settings.spotify_client_id = "client-id-example".into();
-        settings.spotify_redirect_port = 9123;
-        settings.soloist_device_name = "Study Speaker".into();
-        settings.ambient_audio = false;
-        settings.visual.spacing = 1.17;
-        settings.visual.orbits = false;
+        let settings = AppSettings {
+            spotify_client_id: "client-id-example".into(),
+            spotify_redirect_port: 9123,
+            soloist_device_name: "Study Speaker".into(),
+            ambient_audio: false,
+            visual: galaxy_core::settings::VisualSettings {
+                spacing: 1.17,
+                orbits: false,
+                ..Default::default()
+            },
+            ..AppSettings::default()
+        };
 
         store.save_settings(&settings).expect("save settings");
         assert!(store.root().join(SETTINGS_FILE).is_file());
@@ -484,7 +486,10 @@ mod tests {
         assert_eq!(store.load_session_json().as_deref(), Some(payload));
 
         store.save_session_json("{\"rotated\":true}").unwrap();
-        assert_eq!(store.load_session_json().as_deref(), Some("{\"rotated\":true}"));
+        assert_eq!(
+            store.load_session_json().as_deref(),
+            Some("{\"rotated\":true}")
+        );
         assert_no_temp_files(store.root());
 
         store.clear_session().expect("clear session");
@@ -519,19 +524,22 @@ mod tests {
             ("APPDATA", "/win/appdata"),
             ("XDG_DATA_HOME", "/xdg"),
         ]);
-        assert_eq!(resolve_root(true, override_cases), PathBuf::from("/custom/mg"));
+        assert_eq!(
+            resolve_root(true, override_cases),
+            PathBuf::from("/custom/mg")
+        );
         let override_cases = env(&[
             ("MUSIC_GALAXY_DATA_DIR", "/custom/mg"),
             ("APPDATA", "/win/appdata"),
             ("XDG_DATA_HOME", "/xdg"),
         ]);
-        assert_eq!(resolve_root(false, override_cases), PathBuf::from("/custom/mg"));
+        assert_eq!(
+            resolve_root(false, override_cases),
+            PathBuf::from("/custom/mg")
+        );
 
         // Empty override is ignored.
-        let empty_override = env(&[
-            ("MUSIC_GALAXY_DATA_DIR", ""),
-            ("APPDATA", "/win/appdata"),
-        ]);
+        let empty_override = env(&[("MUSIC_GALAXY_DATA_DIR", ""), ("APPDATA", "/win/appdata")]);
         assert_eq!(
             resolve_root(true, empty_override),
             PathBuf::from("/win/appdata").join("MusicGalaxy")
@@ -597,7 +605,9 @@ mod tests {
 
         // A store discovered from env works end-to-end even before the root exists.
         assert!(store.load_settings() == AppSettings::default());
-        store.save_settings(&AppSettings::default()).expect("save via discovered store");
+        store
+            .save_settings(&AppSettings::default())
+            .expect("save via discovered store");
         assert!(custom.join(SETTINGS_FILE).is_file());
         assert_no_temp_files(&custom);
     }
@@ -609,9 +619,14 @@ mod tests {
         // Make the destination a directory so the rename over it fails.
         fs::create_dir_all(store.session_path()).unwrap();
         let secret = "SUPER-SECRET-SESSION-PAYLOAD";
-        let err = store.save_session_json(secret).expect_err("rename over directory fails");
+        let err = store
+            .save_session_json(secret)
+            .expect_err("rename over directory fails");
         let message = format!("{err} {err:?}");
-        assert!(!message.contains(secret), "error leaked session content: {message}");
+        assert!(
+            !message.contains(secret),
+            "error leaked session content: {message}"
+        );
         // Failure path cleans up its temp file.
         assert_no_temp_files(store.root());
     }

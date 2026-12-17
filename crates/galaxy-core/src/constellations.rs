@@ -4,9 +4,7 @@ use chrono::NaiveDate;
 use glam::Vec3;
 
 use crate::genres::genre_color;
-use crate::layout::{
-    artist_node_id, nearest_neighbour_order, track_node_id, UniverseLayout,
-};
+use crate::layout::{artist_node_id, nearest_neighbour_order, track_node_id, UniverseLayout};
 use crate::model::Library;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -272,8 +270,12 @@ mod tests {
         let layout = UniverseLayout::build(&lib, &VisualSettings::default(), None);
         let c = build_constellations(&lib, &layout);
         assert!(c.iter().any(|x| x.kind == ConstellationKind::Playlist));
-        assert!(c.iter().any(|x| x.kind == ConstellationKind::FavouriteArtists));
-        assert!(c.iter().any(|x| x.kind == ConstellationKind::ListeningPeriod));
+        assert!(c
+            .iter()
+            .any(|x| x.kind == ConstellationKind::FavouriteArtists));
+        assert!(c
+            .iter()
+            .any(|x| x.kind == ConstellationKind::ListeningPeriod));
         assert!(c.len() >= 10);
     }
 

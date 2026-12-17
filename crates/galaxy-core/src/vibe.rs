@@ -112,8 +112,8 @@ impl Vibe {
         let valence = (self.valence + j(2)).clamp(0.0, 1.0);
         let organic = (self.organic + j(3)).clamp(0.0, 1.0);
         let density = (self.density + j(4)).clamp(0.0, 1.0);
-        let tempo = (self.tempo * (1.0 + j(5) * 0.12) + (energy - self.energy) * 22.0)
-            .clamp(45.0, 195.0);
+        let tempo =
+            (self.tempo * (1.0 + j(5) * 0.12) + (energy - self.energy) * 22.0).clamp(45.0, 195.0);
         let dance = (self.dance + j(6) + (energy - self.energy) * 0.25).clamp(0.0, 1.0);
         Vibe {
             energy,

@@ -8,7 +8,8 @@ use chrono::{DateTime, Datelike, Utc};
 
 use crate::genres::{genre_def, genre_defs};
 use crate::model::{
-    Album, Artist, Library, LibrarySource, PlayEvent, Playlist, PlaylistOrigin, TasteSnapshot, Track,
+    Album, Artist, Library, LibrarySource, PlayEvent, Playlist, PlaylistOrigin, TasteSnapshot,
+    Track,
 };
 use crate::rng::{hash01, str_seed, Rng};
 use crate::vibe::Vibe;
@@ -28,8 +29,34 @@ static DEMO_GENRES: &[DemoGenre] = &[
             ("Kaito Drift", ["Pulse Cartography", "Night Transit"]),
             ("Lumen Arcade", ["Halogen Dreams", "Softwired"]),
         ],
-        adjectives: ["Neon", "Chromatic", "Velvet", "Liquid", "Electric", "Silver", "Endless", "Glass", "Midnight", "Hyper", "Lucid", "Radiant"],
-        nouns: ["Circuit", "Horizon", "Signal", "Motion", "Bloom", "Frequency", "Skyline", "Echo", "Pulse", "Drive", "Halo", "Static"],
+        adjectives: [
+            "Neon",
+            "Chromatic",
+            "Velvet",
+            "Liquid",
+            "Electric",
+            "Silver",
+            "Endless",
+            "Glass",
+            "Midnight",
+            "Hyper",
+            "Lucid",
+            "Radiant",
+        ],
+        nouns: [
+            "Circuit",
+            "Horizon",
+            "Signal",
+            "Motion",
+            "Bloom",
+            "Frequency",
+            "Skyline",
+            "Echo",
+            "Pulse",
+            "Drive",
+            "Halo",
+            "Static",
+        ],
     },
     DemoGenre {
         id: "ambient",
@@ -38,8 +65,24 @@ static DEMO_GENRES: &[DemoGenre] = &[
             ("Ilse Nord", ["Tidal Glass", "Blue Rooms"]),
             ("Hollow Cosmos", ["Suspended Orbit", "Winter Signals"]),
         ],
-        adjectives: ["Slow", "Pale", "Quiet", "Distant", "Weightless", "Soft", "Blue", "Endless", "Still", "Fading", "Silver", "Hollow"],
-        nouns: ["Light", "Tide", "Horizon", "Orbit", "Glass", "Snow", "Air", "Room", "Field", "Moon", "Prayer", "Weather"],
+        adjectives: [
+            "Slow",
+            "Pale",
+            "Quiet",
+            "Distant",
+            "Weightless",
+            "Soft",
+            "Blue",
+            "Endless",
+            "Still",
+            "Fading",
+            "Silver",
+            "Hollow",
+        ],
+        nouns: [
+            "Light", "Tide", "Horizon", "Orbit", "Glass", "Snow", "Air", "Room", "Field", "Moon",
+            "Prayer", "Weather",
+        ],
     },
     DemoGenre {
         id: "indie",
@@ -48,28 +91,82 @@ static DEMO_GENRES: &[DemoGenre] = &[
             ("Marlow & The Tides", ["Coastline Static", "Lantern Season"]),
             ("Juniper Youth", ["Backyard Astronomy", "Cardigan Weather"]),
         ],
-        adjectives: ["Polaroid", "Paper", "Golden", "Summer", "Little", "Coastal", "Amber", "Quiet", "Open", "Electric", "Winter", "Daisy"],
-        nouns: ["Backyard", "Lanterns", "Weather", "Coastline", "Hours", "Cinema", "Garden", "Avenue", "Postcards", "Fireworks", "Satellites", "Static"],
+        adjectives: [
+            "Polaroid", "Paper", "Golden", "Summer", "Little", "Coastal", "Amber", "Quiet", "Open",
+            "Electric", "Winter", "Daisy",
+        ],
+        nouns: [
+            "Backyard",
+            "Lanterns",
+            "Weather",
+            "Coastline",
+            "Hours",
+            "Cinema",
+            "Garden",
+            "Avenue",
+            "Postcards",
+            "Fireworks",
+            "Satellites",
+            "Static",
+        ],
     },
     DemoGenre {
         id: "rock",
         artists: [
-            ("Redline Saints", ["Asphalt Hymns", "Thunder on the Overpass"]),
+            (
+                "Redline Saints",
+                ["Asphalt Hymns", "Thunder on the Overpass"],
+            ),
             ("The Vulpine", ["Teeth in the Garden", "Static Cathedral"]),
             ("Copper Highway", ["Dust & Chrome", "Long Way to Morning"]),
         ],
-        adjectives: ["Blacktop", "Electric", "Broken", "Wild", "Midnight", "Heavy", "Copper", "Restless", "Burning", "Loud", "Last", "Neon"],
-        nouns: ["Highway", "Thunder", "Cathedral", "Engine", "Saints", "Fire", "Radio", "Rooftops", "Heart", "Static", "Wheels", "Anthem"],
+        adjectives: [
+            "Blacktop", "Electric", "Broken", "Wild", "Midnight", "Heavy", "Copper", "Restless",
+            "Burning", "Loud", "Last", "Neon",
+        ],
+        nouns: [
+            "Highway",
+            "Thunder",
+            "Cathedral",
+            "Engine",
+            "Saints",
+            "Fire",
+            "Radio",
+            "Rooftops",
+            "Heart",
+            "Static",
+            "Wheels",
+            "Anthem",
+        ],
     },
     DemoGenre {
         id: "hiphop",
         artists: [
             ("Kairo Verne", ["Midnight Ledger", "Gold on the Pavement"]),
-            ("Nova Dialect", ["Concrete Astronomy", "Corner Store Holograms"]),
+            (
+                "Nova Dialect",
+                ["Concrete Astronomy", "Corner Store Holograms"],
+            ),
             ("Marlowe Jinx", ["Low Orbit", "Fresh Static"]),
         ],
-        adjectives: ["Concrete", "Midnight", "Golden", "Low", "Fresh", "Heavy", "Crooked", "City", "Paper", "Luxury", "Cold", "Neon"],
-        nouns: ["Ledger", "Pavement", "Holograms", "Skyline", "Corner Store", "Orbit", "Static", "Crown", "Blueprint", "Gravity", "Diamonds", "Alibi"],
+        adjectives: [
+            "Concrete", "Midnight", "Golden", "Low", "Fresh", "Heavy", "Crooked", "City", "Paper",
+            "Luxury", "Cold", "Neon",
+        ],
+        nouns: [
+            "Ledger",
+            "Pavement",
+            "Holograms",
+            "Skyline",
+            "Corner Store",
+            "Orbit",
+            "Static",
+            "Crown",
+            "Blueprint",
+            "Gravity",
+            "Diamonds",
+            "Alibi",
+        ],
     },
     DemoGenre {
         id: "rnb",
@@ -78,38 +175,127 @@ static DEMO_GENRES: &[DemoGenre] = &[
             ("Elias Vane", ["Honeyed Static", "Satin Hours"]),
             ("Amara Sol", ["Golden Hour Theory", "Soft Power"]),
         ],
-        adjectives: ["Velvet", "Slow", "Golden", "Honey", "Satin", "Midnight", "Soft", "Warm", "Silk", "Tender", "After", "Liquid"],
-        nouns: ["Weather", "Bloom", "Hours", "Touch", "Moonlight", "Whisper", "Motion", "Honey", "Silk", "Afterglow", "Lullaby", "Skin"],
+        adjectives: [
+            "Velvet", "Slow", "Golden", "Honey", "Satin", "Midnight", "Soft", "Warm", "Silk",
+            "Tender", "After", "Liquid",
+        ],
+        nouns: [
+            "Weather",
+            "Bloom",
+            "Hours",
+            "Touch",
+            "Moonlight",
+            "Whisper",
+            "Motion",
+            "Honey",
+            "Silk",
+            "Afterglow",
+            "Lullaby",
+            "Skin",
+        ],
     },
     DemoGenre {
         id: "pop",
         artists: [
             ("Stella Nova", ["Paper Crown", "Electric Daydream"]),
             ("Mila Solace", ["Supernova Girl", "Polaroid Heart"]),
-            ("The Sundial Club", ["Weekend Cinema", "Bright Side of Midnight"]),
+            (
+                "The Sundial Club",
+                ["Weekend Cinema", "Bright Side of Midnight"],
+            ),
         ],
-        adjectives: ["Electric", "Paper", "Supernova", "Polaroid", "Bright", "Weekend", "Golden", "Candy", "Midnight", "Technicolor", "Lucky", "Shiny"],
-        nouns: ["Daydream", "Heart", "Cinema", "Fireworks", "Crown", "Summer", "Satellite", "Confetti", "Headlights", "Romance", "Melody", "Saturday"],
+        adjectives: [
+            "Electric",
+            "Paper",
+            "Supernova",
+            "Polaroid",
+            "Bright",
+            "Weekend",
+            "Golden",
+            "Candy",
+            "Midnight",
+            "Technicolor",
+            "Lucky",
+            "Shiny",
+        ],
+        nouns: [
+            "Daydream",
+            "Heart",
+            "Cinema",
+            "Fireworks",
+            "Crown",
+            "Summer",
+            "Satellite",
+            "Confetti",
+            "Headlights",
+            "Romance",
+            "Melody",
+            "Saturday",
+        ],
     },
     DemoGenre {
         id: "jazz",
         artists: [
             ("The Blue Meridian Quartet", ["Late Table", "Rain on 52nd"]),
             ("Odette March", ["Brass & Smoke", "Nightcap Standards"]),
-            ("Harbor Street Trio", ["After Midnight Blue", "Corner Booth"]),
+            (
+                "Harbor Street Trio",
+                ["After Midnight Blue", "Corner Booth"],
+            ),
         ],
-        adjectives: ["Blue", "Late", "Smoky", "Rainy", "Velvet", "Quiet", "After", "Midnight", "Brass", "Silver", "Slow", "Dim"],
-        nouns: ["Table", "Standards", "Smoke", "Avenue", "Nightcap", "Corner Booth", "Moonlight", "Swing", "Rooftop", "Blue", "Whisper", "Coffee"],
+        adjectives: [
+            "Blue", "Late", "Smoky", "Rainy", "Velvet", "Quiet", "After", "Midnight", "Brass",
+            "Silver", "Slow", "Dim",
+        ],
+        nouns: [
+            "Table",
+            "Standards",
+            "Smoke",
+            "Avenue",
+            "Nightcap",
+            "Corner Booth",
+            "Moonlight",
+            "Swing",
+            "Rooftop",
+            "Blue",
+            "Whisper",
+            "Coffee",
+        ],
     },
     DemoGenre {
         id: "classical",
         artists: [
-            ("Aurelia Chamber", ["Nocturnes for Glass", "Letters in Winter"]),
-            ("Viktor Albescu", ["Preludes, Op. 12", "The Quiet Cathedral"]),
-            ("Elowen Strings", ["Aurora Suite", "Songs for Distant Rooms"]),
+            (
+                "Aurelia Chamber",
+                ["Nocturnes for Glass", "Letters in Winter"],
+            ),
+            (
+                "Viktor Albescu",
+                ["Preludes, Op. 12", "The Quiet Cathedral"],
+            ),
+            (
+                "Elowen Strings",
+                ["Aurora Suite", "Songs for Distant Rooms"],
+            ),
         ],
-        adjectives: ["Nocturne", "Winter", "Quiet", "Glass", "Distant", "Pale", "Golden", "Slow", "Silver", "Moonlit", "Gentle", "Last"],
-        nouns: ["Letters", "Prelude", "Cathedral", "Aurora", "Suite", "Snow", "Lantern", "Adagio", "Garden", "Elegy", "Bells", "Nocturne"],
+        adjectives: [
+            "Nocturne", "Winter", "Quiet", "Glass", "Distant", "Pale", "Golden", "Slow", "Silver",
+            "Moonlit", "Gentle", "Last",
+        ],
+        nouns: [
+            "Letters",
+            "Prelude",
+            "Cathedral",
+            "Aurora",
+            "Suite",
+            "Snow",
+            "Lantern",
+            "Adagio",
+            "Garden",
+            "Elegy",
+            "Bells",
+            "Nocturne",
+        ],
     },
     DemoGenre {
         id: "folk",
@@ -118,8 +304,14 @@ static DEMO_GENRES: &[DemoGenre] = &[
             ("Callum Grey", ["Salt in the Morning", "The Long Harvest"]),
             ("Meadowlark & Stone", ["Kindling", "Old Radio Moon"]),
         ],
-        adjectives: ["Pine", "Paper", "Riverbed", "Old", "Golden", "Distant", "Wild", "Quiet", "Amber", "Winter", "Open", "Wooden"],
-        nouns: ["Letters", "Harvest", "Moon", "Morning", "Kindling", "Radio", "River", "Orchard", "Home", "Harbor", "Meadow", "Embers"],
+        adjectives: [
+            "Pine", "Paper", "Riverbed", "Old", "Golden", "Distant", "Wild", "Quiet", "Amber",
+            "Winter", "Open", "Wooden",
+        ],
+        nouns: [
+            "Letters", "Harvest", "Moon", "Morning", "Kindling", "Radio", "River", "Orchard",
+            "Home", "Harbor", "Meadow", "Embers",
+        ],
     },
     DemoGenre {
         id: "lofi",
@@ -128,18 +320,63 @@ static DEMO_GENRES: &[DemoGenre] = &[
             ("Studio Fern", ["Homework Hours", "Warm Static"]),
             ("Kuma Beats", ["Tea Steam", "Sleepy Transit"]),
         ],
-        adjectives: ["Rainy", "Slow", "Warm", "Sleepy", "Soft", "Sunday", "Paper", "Tea", "Dusty", "Faded", "Quiet", "Cozy"],
-        nouns: ["Window", "Sunday", "Hours", "Static", "Transit", "Steam", "Cassette", "Rain", "Homework", "Afternoon", "Lantern", "Pillow"],
+        adjectives: [
+            "Rainy", "Slow", "Warm", "Sleepy", "Soft", "Sunday", "Paper", "Tea", "Dusty", "Faded",
+            "Quiet", "Cozy",
+        ],
+        nouns: [
+            "Window",
+            "Sunday",
+            "Hours",
+            "Static",
+            "Transit",
+            "Steam",
+            "Cassette",
+            "Rain",
+            "Homework",
+            "Afternoon",
+            "Lantern",
+            "Pillow",
+        ],
     },
     DemoGenre {
         id: "soundtrack",
         artists: [
-            ("Atlas Score Collective", ["Map of the Stars", "The Long Ascent"]),
+            (
+                "Atlas Score Collective",
+                ["Map of the Stars", "The Long Ascent"],
+            ),
             ("Mira Voss", ["Tides of Ganymede", "Glass Observatory"]),
             ("Northlight Ensemble", ["Winterlight", "Kingdom of Hours"]),
         ],
-        adjectives: ["Distant", "Celestial", "Final", "Silver", "Frozen", "Great", "Quiet", "Endless", "Northern", "Hidden", "Golden", "Last"],
-        nouns: ["Ascent", "Observatory", "Horizon", "Kingdom", "Stars", "Voyage", "Winterlight", "Tides", "Map", "Gate", "Requiem", "Frontier"],
+        adjectives: [
+            "Distant",
+            "Celestial",
+            "Final",
+            "Silver",
+            "Frozen",
+            "Great",
+            "Quiet",
+            "Endless",
+            "Northern",
+            "Hidden",
+            "Golden",
+            "Last",
+        ],
+        nouns: [
+            "Ascent",
+            "Observatory",
+            "Horizon",
+            "Kingdom",
+            "Stars",
+            "Voyage",
+            "Winterlight",
+            "Tides",
+            "Map",
+            "Gate",
+            "Requiem",
+            "Frontier",
+        ],
     },
     DemoGenre {
         id: "latin",
@@ -148,8 +385,14 @@ static DEMO_GENRES: &[DemoGenre] = &[
             ("Luna Cardenal", ["Mar Abierto", "Ritual de Flores"]),
             ("Río Canela", ["Noches de Cobre", "Bailamos Hasta el Sol"]),
         ],
-        adjectives: ["Lento", "Dorado", "Abierto", "Rojo", "Suave", "Tropical", "Nocturno", "Cálido", "Libre", "Dulce", "Salvaje", "Eterno"],
-        nouns: ["Fuego", "Mar", "Flores", "Cobre", "Sol", "Calles", "Ritmo", "Corazón", "Luna", "Baile", "Verano", "Marea"],
+        adjectives: [
+            "Lento", "Dorado", "Abierto", "Rojo", "Suave", "Tropical", "Nocturno", "Cálido",
+            "Libre", "Dulce", "Salvaje", "Eterno",
+        ],
+        nouns: [
+            "Fuego", "Mar", "Flores", "Cobre", "Sol", "Calles", "Ritmo", "Corazón", "Luna",
+            "Baile", "Verano", "Marea",
+        ],
     },
     DemoGenre {
         id: "metal",
@@ -158,8 +401,24 @@ static DEMO_GENRES: &[DemoGenre] = &[
             ("Valkyrie Engine", ["Iron Horizon", "Ash & Anthem"]),
             ("Thornwake", ["Black Tide Rising", "The Hollow Crown"]),
         ],
-        adjectives: ["Iron", "Black", "Hollow", "Burning", "Crown", "Ash", "Storm", "Dying", "Obsidian", "Last", "Serpent", "Frozen"],
-        nouns: ["Horizon", "Crown", "Catacombs", "Anthem", "Cinders", "Throne", "Abyss", "Titan", "Flame", "Ruin", "Tempest", "Oath"],
+        adjectives: [
+            "Iron", "Black", "Hollow", "Burning", "Crown", "Ash", "Storm", "Dying", "Obsidian",
+            "Last", "Serpent", "Frozen",
+        ],
+        nouns: [
+            "Horizon",
+            "Crown",
+            "Catacombs",
+            "Anthem",
+            "Cinders",
+            "Throne",
+            "Abyss",
+            "Titan",
+            "Flame",
+            "Ruin",
+            "Tempest",
+            "Oath",
+        ],
     },
 ];
 
@@ -230,7 +489,8 @@ pub fn demo_library(now: i64) -> Library {
             let a_seed = str_seed(&artist_id);
             let artist_factor = 0.62 + 0.75 * hash01(a_seed, 7);
             let artist_vibe = def.profile.shifted(a_seed, 0.07);
-            let artist_pop = (0.28 + 0.42 * hash01(a_seed, 8) + 0.22 * reach.min(1.2) / 1.2).clamp(0.15, 0.96);
+            let artist_pop =
+                (0.28 + 0.42 * hash01(a_seed, 8) + 0.22 * reach.min(1.2) / 1.2).clamp(0.15, 0.96);
             library.artists.push(Artist {
                 id: artist_id.clone(),
                 name: artist_name.to_string(),
@@ -242,7 +502,8 @@ pub fn demo_library(now: i64) -> Library {
                 image_url: None,
             });
 
-            let mut used_titles: std::collections::HashSet<(usize, usize)> = std::collections::HashSet::new();
+            let mut used_titles: std::collections::HashSet<(usize, usize)> =
+                std::collections::HashSet::new();
 
             for (al_idx, album_name) in album_names.iter().enumerate() {
                 let album_id = format!("demo-album-{}-{}-{}", demo.id, a_idx + 1, al_idx + 1);
@@ -255,7 +516,8 @@ pub fn demo_library(now: i64) -> Library {
                     .profile
                     .shifted(a_seed ^ 0xA11B_0000, 0.06)
                     .lerp(&def.profile.shifted(al_seed, 0.10), 0.45);
-                let album_pop = (0.30 + 0.42 * hash01(al_seed, 17) + 0.18 * artist_pop).clamp(0.2, 0.95);
+                let album_pop =
+                    (0.30 + 0.42 * hash01(al_seed, 17) + 0.18 * artist_pop).clamp(0.2, 0.95);
                 library.albums.push(Album {
                     id: album_id.clone(),
                     name: album_name.to_string(),
@@ -307,10 +569,15 @@ pub fn demo_library(now: i64) -> Library {
                         None
                     };
                     let base_dur = GENRE_DURATION[g_idx] as f32;
-                    let duration_s = (base_dur + (hash01(t_seed, 13) * 2.0 - 1.0) * 26.0).clamp(86.0, 480.0);
+                    let duration_s =
+                        (base_dur + (hash01(t_seed, 13) * 2.0 - 1.0) * 26.0).clamp(86.0, 480.0);
                     let explicit = matches!(demo.id, "hiphop" | "metal" | "rnb" | "pop")
                         && hash01(t_seed, 18) < 0.22;
-                    let popularity = (0.20 + 0.42 * hash01(t_seed, 4) + 0.24 * album_pop + 0.10 * (play_count as f32 / 70.0).min(1.0)).clamp(0.12, 0.98);
+                    let popularity = (0.20
+                        + 0.42 * hash01(t_seed, 4)
+                        + 0.24 * album_pop
+                        + 0.10 * (play_count as f32 / 70.0).min(1.0))
+                    .clamp(0.12, 0.98);
                     library.tracks.push(Track {
                         id: track_id.clone(),
                         uri: format!("demo:track:{track_id}"),
@@ -338,13 +605,55 @@ pub fn demo_library(now: i64) -> Library {
 
     // ---------- curated playlists built from the most-loved tracks ----------
     let playlist_specs: [(&str, &str, &[&str], usize, u64); 7] = [
-        ("Midnight Arcade", "Neon-lit instrumentals for the long way home.", &["electronic", "soundtrack", "lofi"], 12, 11),
-        ("Blue Hour", "The soft minutes between daylight and dark.", &["ambient", "rnb", "lofi"], 12, 23),
-        ("Sunrise Static", "Windows down, morning ahead.", &["indie", "pop", "latin"], 12, 37),
-        ("Deep Focus", "Long, patient pieces for work that needs the whole sky.", &["ambient", "classical", "lofi", "soundtrack"], 14, 41),
-        ("Analogue Warmth", "Brass, wood and a room with good lamps.", &["jazz", "folk", "rnb", "classical"], 12, 53),
-        ("Afterhours", "Low light, slow traffic, heavy bass.", &["hiphop", "rnb", "electronic"], 12, 67),
-        ("Open Road", "Guitars and wide horizons.", &["rock", "indie", "folk", "latin"], 12, 79),
+        (
+            "Midnight Arcade",
+            "Neon-lit instrumentals for the long way home.",
+            &["electronic", "soundtrack", "lofi"],
+            12,
+            11,
+        ),
+        (
+            "Blue Hour",
+            "The soft minutes between daylight and dark.",
+            &["ambient", "rnb", "lofi"],
+            12,
+            23,
+        ),
+        (
+            "Sunrise Static",
+            "Windows down, morning ahead.",
+            &["indie", "pop", "latin"],
+            12,
+            37,
+        ),
+        (
+            "Deep Focus",
+            "Long, patient pieces for work that needs the whole sky.",
+            &["ambient", "classical", "lofi", "soundtrack"],
+            14,
+            41,
+        ),
+        (
+            "Analogue Warmth",
+            "Brass, wood and a room with good lamps.",
+            &["jazz", "folk", "rnb", "classical"],
+            12,
+            53,
+        ),
+        (
+            "Afterhours",
+            "Low light, slow traffic, heavy bass.",
+            &["hiphop", "rnb", "electronic"],
+            12,
+            67,
+        ),
+        (
+            "Open Road",
+            "Guitars and wide horizons.",
+            &["rock", "indie", "folk", "latin"],
+            12,
+            79,
+        ),
     ];
     for (p_idx, (name, description, genre_ids, count, salt)) in playlist_specs.iter().enumerate() {
         let mut pool: Vec<&Track> = library
@@ -366,7 +675,9 @@ pub fn demo_library(now: i64) -> Library {
                 if track_ids.len() >= *count {
                     break;
                 }
-                if genre_ids.len() > 1 && per_genre.get(t.genre_id.as_str()).copied().unwrap_or(0) >= limit {
+                if genre_ids.len() > 1
+                    && per_genre.get(t.genre_id.as_str()).copied().unwrap_or(0) >= limit
+                {
                     continue;
                 }
                 if !track_ids.contains(&t.id) {
@@ -417,7 +728,11 @@ pub fn demo_library(now: i64) -> Library {
         }
         let track = &library.tracks[chosen];
         let context = if n % 3 == 0 {
-            Some(playlist_names[(hash01(track.seed(), 41) * playlist_names.len() as f32) as usize % playlist_names.len()].clone())
+            Some(
+                playlist_names[(hash01(track.seed(), 41) * playlist_names.len() as f32) as usize
+                    % playlist_names.len()]
+                .clone(),
+            )
         } else {
             None
         };
@@ -477,7 +792,11 @@ pub fn demo_library(now: i64) -> Library {
                 .unwrap_or(std::cmp::Ordering::Equal)
                 .then_with(|| a.1.cmp(b.1))
         });
-        let top_artists: Vec<String> = artist_rank.iter().take(5).map(|(_, id)| (*id).to_string()).collect();
+        let top_artists: Vec<String> = artist_rank
+            .iter()
+            .take(5)
+            .map(|(_, id)| (*id).to_string())
+            .collect();
 
         // Top tracks come from those artists, favouring songs that exist in the library.
         let mut top_tracks: Vec<String> = Vec::new();
@@ -488,8 +807,12 @@ pub fn demo_library(now: i64) -> Library {
                 .filter(|tr| tr.artist_ids.iter().any(|x| x == aid))
                 .collect();
             songs.sort_by(|a, b| {
-                let sa = a.play_count as f32 + hash01(str_seed(&a.id), 31 + k as u64) * 28.0 + a.popularity * 10.0;
-                let sb = b.play_count as f32 + hash01(str_seed(&b.id), 31 + k as u64) * 28.0 + b.popularity * 10.0;
+                let sa = a.play_count as f32
+                    + hash01(str_seed(&a.id), 31 + k as u64) * 28.0
+                    + a.popularity * 10.0;
+                let sb = b.play_count as f32
+                    + hash01(str_seed(&b.id), 31 + k as u64) * 28.0
+                    + b.popularity * 10.0;
                 sb.partial_cmp(&sa).unwrap_or(std::cmp::Ordering::Equal)
             });
             for s in songs.into_iter().take(2) {
@@ -509,7 +832,9 @@ pub fn demo_library(now: i64) -> Library {
             top_track_ids: top_tracks,
             total_plays: (current_total as f32 * (0.34 + 0.66 * t)).round() as u32,
             library_size: (library.tracks.len() as f32 * (0.66 + 0.34 * t)).round() as usize,
-            favourite_count: (library.tracks.iter().filter(|tr| tr.favourite).count() as f32 * (0.45 + 0.55 * t)).round() as usize,
+            favourite_count: (library.tracks.iter().filter(|tr| tr.favourite).count() as f32
+                * (0.45 + 0.55 * t))
+                .round() as usize,
         });
     }
     library.sanitize();
@@ -552,7 +877,11 @@ mod tests {
         let lib = demo_library(NOW);
         let index = lib.index();
         for t in &lib.tracks {
-            assert!(index.albums.contains_key(t.album_id.as_str()), "album missing for {}", t.id);
+            assert!(
+                index.albums.contains_key(t.album_id.as_str()),
+                "album missing for {}",
+                t.id
+            );
             assert!(index.artists.contains_key(t.artist_ids[0].as_str()));
             assert!(index.genres.contains_key(t.genre_id.as_str()));
             assert!(t.uri.starts_with("demo:track:"));
@@ -562,7 +891,10 @@ mod tests {
         }
         for p in &lib.playlists {
             assert!(p.track_ids.len() >= 10, "{} too short", p.name);
-            assert!(p.track_ids.iter().all(|id| index.tracks.contains_key(id.as_str())));
+            assert!(p
+                .track_ids
+                .iter()
+                .all(|id| index.tracks.contains_key(id.as_str())));
         }
     }
 

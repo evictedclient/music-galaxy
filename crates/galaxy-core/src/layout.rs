@@ -3,9 +3,7 @@ use std::f32::consts::{PI, TAU};
 
 use glam::Vec3;
 
-use crate::genres::{
-    artist_star_color, genre_color, genre_def, mood_color,
-};
+use crate::genres::{artist_star_color, genre_color, genre_def, mood_color};
 use crate::model::{Genre, Library, TasteSnapshot};
 use crate::rng::{hash01, str_seed, Rng};
 use crate::settings::{LayoutStyle, VisualSettings};
@@ -123,7 +121,11 @@ pub struct UniverseLayout {
 }
 
 impl UniverseLayout {
-    pub fn build(library: &Library, settings: &VisualSettings, era: Option<&TasteSnapshot>) -> Self {
+    pub fn build(
+        library: &Library,
+        settings: &VisualSettings,
+        era: Option<&TasteSnapshot>,
+    ) -> Self {
         let style = settings.layout;
         let spacing = settings.spacing.clamp(0.72, 1.35);
         let live_weights = library.genre_weights();
@@ -170,11 +172,7 @@ impl UniverseLayout {
             .filter(|g| track_counts.get(g.id.as_str()).copied().unwrap_or(0) > 0)
             .collect();
 
-        let max_weight = weights
-            .values()
-            .cloned()
-            .fold(0.0f32, f32::max)
-            .max(1e-5);
+        let max_weight = weights.values().cloned().fold(0.0f32, f32::max).max(1e-5);
 
         // Artist listening scores.
         let artist_scores: HashMap<String, f32> = library.artist_scores().into_iter().collect();
@@ -187,7 +185,10 @@ impl UniverseLayout {
         // Artists grouped by galaxy, sorted by valence so nearby placements are similar.
         let mut artists_by_genre: HashMap<&str, Vec<&crate::model::Artist>> = HashMap::new();
         for a in &library.artists {
-            artists_by_genre.entry(a.genre_id.as_str()).or_default().push(a);
+            artists_by_genre
+                .entry(a.genre_id.as_str())
+                .or_default()
+                .push(a);
         }
         for list in artists_by_genre.values_mut() {
             list.sort_by(|a, b| {
@@ -204,7 +205,6 @@ impl UniverseLayout {
             genre: Genre,
             tracks: usize,
             weight: f32,
-            rel: f32,
             radius: f32,
             brightness: f32,
             anchor: Vec3,
@@ -215,8 +215,8 @@ impl UniverseLayout {
             let n_tracks = track_counts.get(g.id.as_str()).copied().unwrap_or(0);
             let weight = weights.get(&g.id).copied().unwrap_or(0.0).max(0.0);
             let rel = (weight / max_weight).clamp(0.0, 1.0);
-            let radius = ((11.0 + 1.35 * (n_tracks as f32).sqrt() + 6.5 * rel) * spacing)
-                .clamp(11.0, 38.0);
+            let radius =
+                ((11.0 + 1.35 * (n_tracks as f32).sqrt() + 6.5 * rel) * spacing).clamp(11.0, 38.0);
             let brightness = if era_on && weight <= 0.0 {
                 0.15
             } else {
@@ -227,7 +227,6 @@ impl UniverseLayout {
                 genre: (*g).clone(),
                 tracks: n_tracks,
                 weight,
-                rel,
                 radius,
                 brightness,
                 anchor,
@@ -302,14 +301,6 @@ impl UniverseLayout {
             let id = galaxy_node_id(&d.genre.id);
             let idx = nodes.len();
             let color = genre_color(&d.genre.id);
-            let weight_rel = if era_on {
-                d.weight
-            } else if d.weight > 0.0 {
-                d.weight
-            } else {
-                0.0
-            };
-            let _ = weight_rel;
             let normalized = (d.weight / mean_w * 0.5).clamp(0.05, 1.0);
             let dim = if era_on {
                 (d.brightness / 1.25).clamp(0.25, 1.0)
@@ -352,7 +343,10 @@ impl UniverseLayout {
             let g_dim = galaxy_dim[g_id];
             let dim = if era_on { g_dim } else { 1.0 };
             let genre = &d.genre;
-            let artists = artists_by_genre.get(g_id.as_str()).cloned().unwrap_or_default();
+            let artists = artists_by_genre
+                .get(g_id.as_str())
+                .cloned()
+                .unwrap_or_default();
             let count = artists.len();
             let albums_all: HashMap<&str, usize> = {
                 let mut m: HashMap<&str, usize> = HashMap::new();
@@ -420,12 +414,19 @@ impl UniverseLayout {
                     }
                 };
                 let pos = center + local;
-                let n_albums = albums_all.get(artist.id.as_str()).copied().unwrap_or(0).max(1);
-                let n_tracks = tracks_all.get(artist.id.as_str()).copied().unwrap_or(0).max(1);
-                let sys_extent = (4.3
-                    + 1.30 * (n_albums as f32).sqrt()
-                    + 0.34 * (n_tracks as f32).sqrt())
-                    * (0.92 + 0.10 * spacing);
+                let n_albums = albums_all
+                    .get(artist.id.as_str())
+                    .copied()
+                    .unwrap_or(0)
+                    .max(1);
+                let n_tracks = tracks_all
+                    .get(artist.id.as_str())
+                    .copied()
+                    .unwrap_or(0)
+                    .max(1);
+                let sys_extent =
+                    (4.3 + 1.30 * (n_albums as f32).sqrt() + 0.34 * (n_tracks as f32).sqrt())
+                        * (0.92 + 0.10 * spacing);
                 let sys_extent = sys_extent.clamp(4.8, 12.5);
                 let score = artist_scores.get(&artist.id).cloned().unwrap_or(0.0);
                 let score_norm = (score / max_artist_score).clamp(0.0, 1.0);
@@ -436,7 +437,8 @@ impl UniverseLayout {
                     artist_tracks.iter().filter(|t| t.favourite).count() as f32
                         / artist_tracks.len() as f32
                 };
-                let brightness = ((0.58 + 0.34 * score_norm + 0.18 * fav_ratio) * dim).clamp(0.22, 1.25);
+                let brightness =
+                    ((0.58 + 0.34 * score_norm + 0.18 * fav_ratio) * dim).clamp(0.22, 1.25);
                 let id = artist_node_id(&artist.id);
                 let idx = nodes.len();
                 nodes.push(LayoutNode {
@@ -514,21 +516,34 @@ impl UniverseLayout {
                     0.30 + 0.44 * (i as f32 / (count - 1) as f32)
                 };
                 let orbit_radius = sys_extent * frac;
-                let incline_scale = if style == LayoutStyle::Concentric { 0.25 } else { 1.0 };
+                let incline_scale = if style == LayoutStyle::Concentric {
+                    0.25
+                } else {
+                    1.0
+                };
                 let rot = hash01(seed, 21) * TAU;
                 let incl = (0.07 + 0.26 * hash01(seed, 22)) * incline_scale;
                 let (u, v) = orbit_basis(rot, incl);
-                let dir = if seed % 2 == 0 { 1.0 } else { -1.0 };
+                let dir = if seed.is_multiple_of(2) { 1.0 } else { -1.0 };
                 let speed = dir
                     * (0.075 + 0.075 * hash01(seed, 23))
-                    * if style == LayoutStyle::Concentric { 0.72 } else { 1.0 };
+                    * if style == LayoutStyle::Concentric {
+                        0.72
+                    } else {
+                        1.0
+                    };
                 let phase = hash01(seed, 24) * TAU;
-                let n_tracks = album_tracks_counts.get(album.id.as_str()).copied().unwrap_or(0);
-                let body_radius = (0.42
-                    + 0.055 * (n_tracks.max(1) as f32).sqrt()
-                    + 0.08 * album.popularity)
-                    .clamp(0.38, 0.95);
-                let score = album_play_scores.get(album.id.as_str()).copied().unwrap_or(0.0);
+                let n_tracks = album_tracks_counts
+                    .get(album.id.as_str())
+                    .copied()
+                    .unwrap_or(0);
+                let body_radius =
+                    (0.42 + 0.055 * (n_tracks.max(1) as f32).sqrt() + 0.08 * album.popularity)
+                        .clamp(0.38, 0.95);
+                let score = album_play_scores
+                    .get(album.id.as_str())
+                    .copied()
+                    .unwrap_or(0.0);
                 let score_norm = (score / max_album_score).clamp(0.0, 1.0);
                 let brightness = ((0.56 + 0.26 * album.popularity + 0.24 * score_norm) * era_dim)
                     .clamp(0.2, 1.25);
@@ -599,7 +614,8 @@ impl UniverseLayout {
                 let dir = if hash01(seed, 33) > 0.5 { 1.0 } else { -1.0 };
                 let speed = dir * (0.25 + 0.24 * hash01(seed, 34) + 0.10 * track.vibe.energy);
                 let phase = hash01(seed, 35) * TAU;
-                let play_norm = ((track.play_count as f32 + if track.favourite { 5.0 } else { 0.0 })
+                let play_norm = ((track.play_count as f32
+                    + if track.favourite { 5.0 } else { 0.0 })
                     / max_track_score)
                     .clamp(0.0, 1.0);
                 let body_radius = (0.085
@@ -625,7 +641,10 @@ impl UniverseLayout {
                     parent_id: Some(album_node_id(&album.id)),
                     label: track.name.clone(),
                     subtitle: format!("{} · {}", track.artist_name, album.name),
-                    position: album_pos_anchor.get(&album.id).copied().unwrap_or(Vec3::ZERO),
+                    position: album_pos_anchor
+                        .get(&album.id)
+                        .copied()
+                        .unwrap_or(Vec3::ZERO),
                     orbit: Some(LayoutOrbit {
                         radius: orbit_radius,
                         axis_u: u,
@@ -825,7 +844,8 @@ fn semantic_anchor(g: &Genre, style: LayoutStyle, index: usize) -> Vec3 {
             let angle = TAU * g.hue + (p.organic - 0.5) * 1.3 + (p.valence - 0.5) * 0.8;
             Vec3::new(
                 angle.cos() * ring_radius * 1.05,
-                (p.valence - 0.5) * 150.0 + (p.density - 0.5) * 44.0 + (index % 2) as f32 * 12.0 - 6.0,
+                (p.valence - 0.5) * 150.0 + (p.density - 0.5) * 44.0 + (index % 2) as f32 * 12.0
+                    - 6.0,
                 angle.sin() * ring_radius + j(5, 12.0),
             )
         }
@@ -979,7 +999,13 @@ mod tests {
         let live = UniverseLayout::build(&lib, &VisualSettings::default(), None);
         for g in layout.galaxies() {
             let l = live.node(&g.1.id).unwrap();
-            if first.genre_weights.get(&g.1.entity_id).copied().unwrap_or(0.0) < 0.01 {
+            if first
+                .genre_weights
+                .get(&g.1.entity_id)
+                .copied()
+                .unwrap_or(0.0)
+                < 0.01
+            {
                 assert!(g.1.brightness < 0.4);
             }
             assert!(g.1.radius > 0.0);

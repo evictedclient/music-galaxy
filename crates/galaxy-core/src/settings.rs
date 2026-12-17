@@ -2,10 +2,11 @@ use serde::{Deserialize, Serialize};
 
 use crate::palette::PaletteId;
 
-#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, Debug, Default, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "snake_case")]
 pub enum LayoutStyle {
     /// Galaxies form from mood coordinates; artist systems follow spiral arms.
+    #[default]
     Spiral,
     /// Galaxies sit on energy rings; systems sit on concentric orbits.
     Concentric,
@@ -13,14 +14,12 @@ pub enum LayoutStyle {
     Drift,
 }
 
-impl Default for LayoutStyle {
-    fn default() -> Self {
-        Self::Spiral
-    }
-}
-
 impl LayoutStyle {
-    pub const ALL: [LayoutStyle; 3] = [LayoutStyle::Spiral, LayoutStyle::Concentric, LayoutStyle::Drift];
+    pub const ALL: [LayoutStyle; 3] = [
+        LayoutStyle::Spiral,
+        LayoutStyle::Concentric,
+        LayoutStyle::Drift,
+    ];
 
     pub fn label(self) -> &'static str {
         match self {
@@ -39,19 +38,14 @@ impl LayoutStyle {
     }
 }
 
-#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, Debug, Default, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "snake_case")]
 pub enum ColorMode {
     /// Colour comes from energy and feeling, tinted by the galaxy.
+    #[default]
     Mood,
     /// Colour comes from the genre family.
     Genre,
-}
-
-impl Default for ColorMode {
-    fn default() -> Self {
-        Self::Mood
-    }
 }
 
 impl ColorMode {
@@ -65,22 +59,21 @@ impl ColorMode {
     }
 }
 
-#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, Debug, Default, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "snake_case")]
 pub enum LabelDensity {
     Minimal,
+    #[default]
     Balanced,
     Dense,
 }
 
-impl Default for LabelDensity {
-    fn default() -> Self {
-        Self::Balanced
-    }
-}
-
 impl LabelDensity {
-    pub const ALL: [LabelDensity; 3] = [LabelDensity::Minimal, LabelDensity::Balanced, LabelDensity::Dense];
+    pub const ALL: [LabelDensity; 3] = [
+        LabelDensity::Minimal,
+        LabelDensity::Balanced,
+        LabelDensity::Dense,
+    ];
 
     pub fn label(self) -> &'static str {
         match self {

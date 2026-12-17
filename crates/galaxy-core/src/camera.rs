@@ -53,7 +53,8 @@ impl OrbitCamera {
         } else {
             let cp = self.pitch.cos();
             self.target
-                + Vec3::new(cp * self.yaw.sin(), self.pitch.sin(), cp * self.yaw.cos()) * self.distance
+                + Vec3::new(cp * self.yaw.sin(), self.pitch.sin(), cp * self.yaw.cos())
+                    * self.distance
         }
     }
 
@@ -232,7 +233,9 @@ mod tests {
         let frame = cam.frame(16.0 / 9.0);
         let viewport = (1600.0, 900.0);
         let world = Vec3::new(14.0, 5.0, 0.0);
-        let (pixel, depth) = frame.project(world, viewport).expect("point should be visible");
+        let (pixel, depth) = frame
+            .project(world, viewport)
+            .expect("point should be visible");
         assert!(depth > 0.0);
         let (origin, dir) = frame.ray_from_screen(pixel, viewport);
         assert!((origin - frame.eye).length() < 0.5);

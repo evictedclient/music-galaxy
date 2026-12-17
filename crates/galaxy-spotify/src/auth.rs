@@ -29,7 +29,7 @@ pub const SCOPES: &str = "user-read-private user-read-email user-library-read us
 
 const PKCE_ALPHABET: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~";
 
-#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[derive(Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub struct TokenSet {
     pub access_token: String,
     #[serde(default)]
@@ -48,10 +48,35 @@ impl TokenSet {
     }
 }
 
-#[derive(Clone, Debug, PartialEq, Eq)]
+/// Secrets stay out of logs and debug output, even if a value is formatted by mistake.
+impl std::fmt::Debug for TokenSet {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("TokenSet")
+            .field("access_token", &"<redacted>")
+            .field(
+                "refresh_token",
+                &self.refresh_token.as_ref().map(|_| "<redacted>"),
+            )
+            .field("expires_at", &self.expires_at)
+            .field("scope", &self.scope)
+            .field("token_type", &self.token_type)
+            .finish()
+    }
+}
+
+#[derive(Clone, PartialEq, Eq)]
 pub struct Pkce {
     pub verifier: String,
     pub challenge: String,
+}
+
+impl std::fmt::Debug for Pkce {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Pkce")
+            .field("verifier", &"<redacted>")
+            .field("challenge", &"<redacted>")
+            .finish()
+    }
 }
 
 /// RFC 7636 code verifier (64 characters, unreserved alphabet) and its
@@ -229,26 +254,19 @@ fn callback_page(title: &str, heading: &str, message: &str, ok: bool) -> String 
     )
 }
 
-/// Bind the loopback callback listener. If the requested port is busy, fall
-/// back to an operating-system chosen port. With PKCE, Spotify accepts any
-/// loopback port as long as the callback path matches the registered URI.
+/// Bind the loopback callback listener. Spotify only accepts the exact redirect
+/// URIs registered in the dashboard, so a busy port is a clear error instead of
+/// a silent switch to a random port.
 pub fn bind_callback_listener(port: u16) -> Result<(TcpListener, u16, String), SpotifyError> {
-    let listener = match TcpListener::bind(("127.0.0.1", port)) {
-        Ok(l) => l,
-        Err(err) if err.kind() == std::io::ErrorKind::AddrInUse || port == 0 => {
-            if port == 0 {
-                return Err(SpotifyError::Io(err.to_string()));
-            }
-            TcpListener::bind(("127.0.0.1", 0)).map_err(|_| {
-                SpotifyError::Io(
-                    "No free loopback port is available for the sign-in callback".into(),
-                )
-            })?
+    let listener = TcpListener::bind(("127.0.0.1", port)).map_err(|err| {
+        if port != 0 && err.kind() == std::io::ErrorKind::AddrInUse {
+            SpotifyError::Io(format!(
+                "Loopback port {port} is already in use. Close the app that uses it, or pick another redirect port and add http://127.0.0.1:<port>/callback to the Spotify app's Redirect URIs."
+            ))
+        } else {
+            SpotifyError::Io(err.to_string())
         }
-        Err(err) => {
-            return Err(SpotifyError::Io(err.to_string()));
-        }
-    };
+    })?;
     let actual = listener
         .local_addr()
         .map_err(|e| SpotifyError::Io(e.to_string()))?
@@ -523,8 +541,7 @@ pub fn login_interactive(
             "Enter your Spotify Client ID before connecting".into(),
         ));
     }
-    let (_listener, _actual_port, redirect_uri) = bind_callback_listener(port)?;
-    let listener = _listener;
+    let (listener, _actual_port, redirect_uri) = bind_callback_listener(port)?;
     let pkce = generate_pkce();
     let state = generate_state();
     let url = authorize_url(client_id, &redirect_uri, &state, &pkce.challenge);
@@ -736,5 +753,38 @@ mod tests {
         assert!(matches!(err, SpotifyError::Config(_)));
         let err = login_interactive("", 9999, 1).unwrap_err();
         assert!(matches!(err, SpotifyError::Config(_)));
+    }
+
+    #[test]
+    fn busy_callback_port_is_a_clear_error() {
+        let busy = TcpListener::bind(("127.0.0.1", 0)).unwrap();
+        let port = busy.local_addr().unwrap().port();
+        let err = bind_callback_listener(port).unwrap_err();
+        match err {
+            SpotifyError::Io(msg) => {
+                assert!(msg.contains("already in use"), "unexpected message: {msg}")
+            }
+            other => panic!("expected Io error, got {other:?}"),
+        }
+        drop(busy);
+    }
+
+    #[test]
+    fn token_debug_output_is_redacted() {
+        let tokens = TokenSet {
+            access_token: "secret-access".into(),
+            refresh_token: Some("secret-refresh".into()),
+            expires_at: 42,
+            scope: None,
+            token_type: Some("Bearer".into()),
+        };
+        let shown = format!("{tokens:?}");
+        assert!(!shown.contains("secret-access"));
+        assert!(!shown.contains("secret-refresh"));
+        assert!(shown.contains("<redacted>"));
+        let pkce = generate_pkce();
+        let shown = format!("{pkce:?}");
+        assert!(!shown.contains(&pkce.verifier));
+        assert!(!shown.contains(&pkce.challenge));
     }
 }
